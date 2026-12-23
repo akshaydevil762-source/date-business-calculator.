@@ -1,0 +1,90 @@
+* { box-sizing: border-box; }
+:root {
+  color-scheme: dark;
+  --ink: #e9edf0;
+  --muted: #8d999b;
+  --line: #263132;
+  --accent: #a6ff00;
+  --accent-soft: #d4ff78;
+  --bg: #070a0b;
+  --panel: #101617;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 24px 16px 40px;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 85% 4%, #38500038 0, transparent 31%),
+    radial-gradient(ellipse at 0% 45%, #1b2526 0, transparent 42%),
+    linear-gradient(145deg, #070a0b 0%, #0b1011 55%, #050707 100%);
+}
+.app-shell { width: 100%; max-width: 520px; margin: 0 auto; }
+.topbar { display: flex; align-items: center; gap: 12px; padding-bottom: 17px; border-bottom: 1px solid #283031; }
+.brand-mark {
+  display: grid; place-items: center; width: 47px; height: 47px; border-radius: 13px;
+  color: #101510; font-weight: 950; font-size: 17px; letter-spacing: -.08em;
+  background: linear-gradient(145deg, #e4e9e8, #8d9995);
+  box-shadow: 0 0 22px #a6ff0030, inset 0 1px 0 #ffffff;
+  text-shadow: 0 1px 0 #fff;
+}
+.brand-mark span { color: #4e7000; }
+.eyebrow { margin: 0 0 5px; color: #9eb85e; font-size: 9px; font-weight: 900; letter-spacing: .2em; }
+.brand-copy h1 { margin: 0; color: #f1f4f2; font-size: 16px; font-weight: 950; letter-spacing: .12em; }
+.brand-copy h1 span { color: var(--accent); }
+.install-button {
+  margin-left: auto; border: 1px solid #a6ff0066; border-radius: 9px; padding: 10px 14px;
+  color: var(--accent); background: #a6ff0010; font-weight: 800; letter-spacing: .04em;
+}
+.intro { padding: 39px 5px 23px; }
+.intro h2 { margin: 0; color: #e9eeeb; font-size: clamp(37px, 10vw, 51px); line-height: .98; font-weight: 950; letter-spacing: -.065em; text-shadow: 0 5px 26px #000; }
+.intro h2 span { color: var(--accent); text-shadow: 0 0 22px #a6ff0030; }
+.intro-copy { max-width: 355px; margin: 14px 0 0; color: #9ba6a4; line-height: 1.6; font-size: 13px; }
+.card {
+  padding: 22px; border: 1px solid #34403d; border-radius: 19px;
+  background: linear-gradient(155deg, #151c1d, #0d1213 70%);
+  box-shadow: 0 22px 55px #0009, inset 0 1px 0 #ffffff0b;
+}
+.section-heading { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; }
+.section-heading h2 { margin: 0; color: #f1f4f2; font-size: 20px; letter-spacing: -.04em; }
+.calendar-symbol { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid #a6ff0040; border-radius: 11px; background: #a6ff000d; color: var(--accent); font-size: 22px; }
+.field { margin-bottom: 17px; }
+.field label { display: block; margin: 0 0 8px; color: #b3bfba; font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+input[type="date"] {
+  display: block; width: 100%; min-height: 49px; padding: 0 13px; border: 1px solid #344140;
+  border-radius: 10px; background: #090e0f; color: #eef3ef; color-scheme: dark; font: inherit; font-size: 15px;
+}
+input[type="date"]:focus { outline: 3px solid #a6ff001c; border-color: var(--accent); }
+.toggle-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  margin: 5px 0 16px; padding: 13px 14px; border: 1px solid #303c3a; border-radius: 11px; background: #0b1011; cursor: pointer;
+}
+.toggle-copy { display: grid; gap: 3px; }
+.toggle-copy strong { color: #e5ebe7; font-size: 12px; }
+.toggle-copy small { color: #84918d; font-size: 10px; }
+.toggle-row input { position: absolute; opacity: 0; pointer-events: none; }
+.switch { flex: 0 0 auto; width: 42px; height: 24px; border-radius: 20px; background: #36413e; position: relative; transition: .2s; }
+.switch::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #dce2df; box-shadow: 0 1px 5px #0008; transition: .2s; }
+.toggle-row input:checked + .switch { background: #527d00; box-shadow: 0 0 13px #a6ff0030; }
+.toggle-row input:checked + .switch::after { transform: translateX(18px); background: var(--accent); }
+.toggle-row input:focus-visible + .switch { outline: 3px solid #a6ff0055; }
+.notice { min-height: 17px; margin: -4px 0 8px; color: #ffd27b; font-size: 11px; }
+.results { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+.result-tile { min-width: 0; padding: 15px 13px; border: 1px solid #39423b; border-radius: 13px; background: linear-gradient(145deg, #202a24, #111817); }
+.result-tile.business { border-color: #657d20; background: linear-gradient(145deg, #29351a, #111912); }
+.result-icon { font-size: 17px; color: var(--accent); }
+.business .result-icon { color: #c2ff54; }
+.result-label { margin: 10px 0 3px; color: #a2afa8; font-size: 8px; font-weight: 900; letter-spacing: .14em; }
+.result-value { margin: 0; color: #f3f6f3; font-size: clamp(29px, 8vw, 38px); font-weight: 950; letter-spacing: -.06em; text-shadow: 0 0 18px #a6ff001c; }
+.result-note { margin: 2px 0 0; color: #89958f; font-size: 10px; }
+.reset-button { width: 100%; margin-top: 15px; padding: 12px; border: 1px solid #35413c; border-radius: 9px; background: #151d1c; color: #c4ceca; font: inherit; font-size: 11px; font-weight: 850; letter-spacing: .06em; text-transform: uppercase; }
+.reset-button:active { transform: scale(.99); border-color: var(--accent); }
+.info-card { display: flex; gap: 12px; margin: 16px 2px 0; padding: 15px; border: 1px solid #293533; border-radius: 13px; background: #0c1212; }
+.info-dot { display: grid; place-items: center; flex: 0 0 20px; height: 20px; border-radius: 50%; background: #a6ff0018; color: var(--accent); font-size: 12px; font-weight: 900; }
+.info-card h3 { margin: 0 0 4px; color: #e3eae5; font-size: 11px; }
+.info-card p { margin: 0; color: #929e98; font-size: 10px; line-height: 1.55; }
+footer { margin: 24px 0 0; text-align: center; color: #718078; font-size: 8px; font-weight: 850; letter-spacing: .13em; }
+footer strong { color: #d5ddd8; }
+footer span { padding: 0 4px; color: var(--accent); }
+@media (max-width: 360px) { .card { padding: 17px; } .results { gap: 8px; } .result-tile { padding: 12px 10px; } }

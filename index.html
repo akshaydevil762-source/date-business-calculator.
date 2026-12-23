@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070a0b">
+  <meta name="description" content="CINEFLASH_X Date Intelligence — calculate calendar days and business days.">
+  <title>CINEFLASH_X | Date Intelligence</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">C<span>_X</span></div>
+      <div class="brand-copy">
+        <p class="eyebrow">THE WORLDWIDE</p>
+        <h1>CINEFLASH<span>_X</span></h1>
+      </div>
+      <button id="installButton" class="install-button" type="button" hidden>Install</button>
+    </header>
+
+    <section class="intro">
+      <p class="eyebrow">CINEFLASH_X PRESENTS</p>
+      <h2>TIME.<br><span>CALCULATED.</span></h2>
+      <p class="intro-copy">A precision date tool. Count calendar days and business days with a clean, cinematic interface.</p>
+    </section>
+
+    <section class="calculator card" aria-labelledby="calculatorTitle">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">DATE INTELLIGENCE</p>
+          <h2 id="calculatorTitle">Set your timeline</h2>
+        </div>
+        <span class="calendar-symbol" aria-hidden="true">▦</span>
+      </div>
+
+      <div class="field">
+        <label for="startDate">Start date</label>
+        <input type="date" id="startDate" required>
+      </div>
+      <div class="field">
+        <label for="endDate">End date</label>
+        <input type="date" id="endDate" required>
+      </div>
+
+      <label class="toggle-row" for="inclusive">
+        <span class="toggle-copy">
+          <strong>Include end date</strong>
+          <small>Count both the start and end dates</small>
+        </span>
+        <input type="checkbox" id="inclusive">
+        <span class="switch" aria-hidden="true"></span>
+      </label>
+
+      <p id="dateNotice" class="notice" role="status" aria-live="polite"></p>
+
+      <div class="results" aria-live="polite">
+        <article class="result-tile">
+          <span class="result-icon">▣</span>
+          <p class="result-label">TOTAL DAYS</p>
+          <p class="result-value" id="totalDays">0</p>
+          <p class="result-note">Calendar days</p>
+        </article>
+        <article class="result-tile business">
+          <span class="result-icon">◷</span>
+          <p class="result-label">BUSINESS DAYS</p>
+          <p class="result-value" id="businessDays">0</p>
+          <p class="result-note">Monday to Friday</p>
+        </article>
+      </div>
+      <button id="resetButton" class="reset-button" type="button">Reset dates</button>
+    </section>
+
+    <section class="info-card">
+      <span class="info-dot" aria-hidden="true">i</span>
+      <div>
+        <h3>How counting works</h3>
+        <p>Business days are Monday through Friday. Saturdays and Sundays are excluded. Public holidays are not excluded in this version.</p>
+      </div>
+    </section>
+
+    <footer><strong>CINEFLASH_X</strong> <span>•</span> DATE INTELLIGENCE <span>•</span> OFFLINE READY</footer>
+  </main>
+  <script src="./app.js"></script>
+</body>
+</html>
