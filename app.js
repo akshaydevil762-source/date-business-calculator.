@@ -1,12 +1,203 @@
-  // ON: start counting from firstDate.
-  let current = new Date(firstDate);
+  
+"use strict";
 
-  if (!inclusive) {
-    current = addDays(current, 1);
+// ============================================
+// CFX CALENDAR CALCULATION
+// CINEFLASH_X INTERFACE
+// CALCULATION ENGINE v4
+// ============================================
+
+// DOM ELEMENTS
+const startInput = document.getElementById("startDate");
+const endInput = document.getElementById("endDate");
+const inclusiveInput = document.getElementById("inclusive");
+
+const totalDaysEl = document.getElementById("totalDays");
+const businessDaysEl = document.getElementById("businessDays");
+const holidayDaysEl = document.getElementById("holidayDays");
+
+const dateNotice = document.getElementById("dateNotice");
+const resetButton = document.getElementById("resetButton");
+const installButton = document.getElementById("installButton");
+
+// ============================================
+// KARNATAKA GENERAL HOLIDAYS
+// Format: YYYY-MM-DD
+// ============================================
+
+const HOLIDAYS = {
+  // 2026
+  "2026-01-15": "Makara Sankranti",
+  "2026-01-26": "Republic Day",
+  "2026-03-19": "Ugadi",
+  "2026-03-21": "Khutub-E-Ramzan",
+  "2026-03-31": "Mahaveera Jayanthi",
+  "2026-04-03": "Good Friday",
+  "2026-04-14": "Ambedkar Jayanthi",
+  "2026-04-20": "Basava Jayanthi / Akshaya Tritiya",
+  "2026-05-01": "May Day",
+  "2026-05-28": "Bakrid",
+  "2026-06-26": "Last Day of Moharam",
+  "2026-08-15": "Independence Day",
+  "2026-08-26": "Eid-Milad",
+  "2026-09-14": "Vinayaka Vrata",
+  "2026-10-02": "Gandhi Jayanthi",
+  "2026-10-20": "Mahanavami / Ayudhapooja",
+  "2026-10-21": "Vijayadasami",
+  "2026-11-10": "Balipadyami / Deepavali",
+  "2026-11-27": "Kanakadasa Jayanthi",
+  "2026-12-25": "Christmas",
+
+  // 2027
+  "2027-01-15": "Makara Sankranti",
+  "2027-01-26": "Republic Day",
+  "2027-03-06": "Maha Shivaratri",
+  "2027-03-10": "Khutub-E-Ramzan",
+  "2027-03-26": "Good Friday",
+  "2027-04-07": "Ugadi",
+  "2027-04-14": "Ambedkar Jayanthi",
+  "2027-05-01": "May Day",
+  "2027-05-17": "Bakrid",
+  "2027-06-16": "Last Day of Moharam",
+  "2027-09-04": "Vinayaka Vrata",
+  "2027-09-29": "Mahalaya Amavasye",
+  "2027-10-02": "Gandhi Jayanthi",
+  "2027-10-15": "Valmiki Jayanthi",
+  "2027-10-28": "Naraka Chaturdashi",
+  "2027-10-30": "Deepavali",
+  "2027-11-01": "Kannada Rajyotsava",
+  "2027-11-16": "Kanakadasa Jayanthi"
+};
+
+// ============================================
+// DATE HELPERS
+// ============================================
+
+function parseDate(value) {
+  if (!value) return null;
+
+  const parts = value.split("-").map(Number);
+
+  if (parts.length !== 3) return null;
+
+  const [year, month, day] = parts;
+
+  if (!year || !month || !day) return null;
+
+  const date = new Date(
+    Date.UTC(year, month - 1, day)
+  );
+
+  if (
+    date.getUTCFullYear() !== year ||
+    date.getUTCMonth() !== month - 1 ||
+    date.getUTCDate() !== day
+  ) {
+    return null;
   }
 
-  // Count each date in the selected interval.
-  while (current <= lastDate) {
+  return date;
+}
+
+function formatDateKey(date) {
+  const year = date.getUTCFullYear();
+
+  const month = String(
+    date.getUTCMonth() + 1
+  ).padStart(2, "0");
+
+  const day = String(
+    date.getUTCDate()
+  ).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+}
+
+function addDays(date, amount) {
+  const result = new Date(date);
+
+  result.setUTCDate(
+    result.getUTCDate() + amount
+  );
+
+  return result;
+}
+
+function getHoliday(date) {
+  return HOLIDAYS[formatDateKey(date)] || null;
+}
+
+function isWeekend(date) {
+  const weekday = date.getUTCDay();
+
+  return weekday === 0 || weekday === 6;
+}
+
+// ============================================
+// MAIN CALCULATION ENGINE
+// ============================================
+
+function calculateDates() {
+  const start = parseDate(startInput.value);
+  const end = parseDate(endInput.value);
+
+  const inclusive = inclusiveInput.checked;
+
+  // Reset displayed results.
+  totalDaysEl.textContent = "0";
+  businessDaysEl.textContent = "0";
+
+  if (holidayDaysEl) {
+    holidayDaysEl.textContent = "0";
+  }
+
+  dateNotice.textContent = "";
+
+  // Require both dates.
+  if (!start || !end) {
+    dateNotice.textContent =
+      "Select both start and end dates.";
+
+    return;
+  }
+
+  // Normalize reversed ranges.
+  let firstDate = start;
+  let lastDate = end;
+  let reversed = false;
+
+  if (start > end) {
+    firstDate = end;
+    lastDate = start;
+    reversed = true;
+  }
+
+  // Calculate calendar-day difference.
+  const difference = Math.round(
+    (lastDate.getTime() - firstDate.getTime()) /
+    86400000
+  );
+
+  // OFF: include start, exclude end.
+  // ON: include both dates.
+  const totalDays = difference + (
+    inclusive ? 1 : 0
+  );
+
+  let businessDays = 0;
+  let holidayDays = 0;
+
+  // Always include the start date.
+  let current = new Date(firstDate);
+
+  // ON includes the end date.
+  // OFF excludes the end date.
+  const stopDate = inclusive
+    ? addDays(lastDate, 1)
+    : lastDate;
+
+  // Count each included date.
+  while (current < stopDate) {
     const holiday = getHoliday(current);
 
     if (!isWeekend(current)) {
@@ -20,7 +211,10 @@
     current = addDays(current, 1);
   }
 
+  // ==========================================
   // DISPLAY RESULTS
+  // ==========================================
+
   totalDaysEl.textContent =
     totalDays.toLocaleString("en-IN");
 
@@ -49,7 +243,7 @@
 
   if (startYear < 2026 || endYear > 2027) {
     messages.push(
-      "Holiday database currently covers only configured dates in 2026–2027. Other dates use weekday-only calculations."
+      "Holiday database currently covers configured dates in 2026–2027. Other dates use weekday-only calculations."
     );
   }
 
@@ -175,6 +369,3 @@ window.addEventListener(
 // ============================================
 
 calculateDates();
-
-       
-
