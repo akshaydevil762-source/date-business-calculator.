@@ -1,4 +1,6 @@
 
+ 
+  
 const startInput = document.getElementById("startDate");
 const endInput = document.getElementById("endDate");
 const inclusiveInput = document.getElementById("inclusive");
@@ -14,7 +16,9 @@ const installButton = document.getElementById("installButton");
 const DAY = 86400000;
 
 // Karnataka statewide general holidays + national holidays.
-// NOTE: Dates still need official verification before release.
+// Existing dates retained; verify against official notifications
+// before treating this database as a complete official calendar.
+
 const HOLIDAYS = {
   2026: {
     "2026-01-15": "Makara Sankranti",
@@ -62,7 +66,7 @@ const HOLIDAYS = {
   }
 };
 
-// Convert YYYY-MM-DD into a validated UTC date.
+// Validate and parse YYYY-MM-DD dates using UTC.
 function parseDate(value) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
     return null;
@@ -70,7 +74,9 @@ function parseDate(value) {
 
   const [year, month, day] = value.split("-").map(Number);
 
-  const date = new Date(Date.UTC(year, month - 1, day));
+  const date = new Date(
+    Date.UTC(year, month - 1, day)
+  );
 
   if (
     date.getUTCFullYear() !== year ||
@@ -83,7 +89,7 @@ function parseDate(value) {
   return date;
 }
 
-// Convert a UTC date into YYYY-MM-DD.
+// Format date as YYYY-MM-DD.
 function formatDate(date) {
   return [
     date.getUTCFullYear(),
@@ -92,7 +98,7 @@ function formatDate(date) {
   ].join("-");
 }
 
-// Find a holiday by date.
+// Get holiday name.
 function getHoliday(date) {
   const year = date.getUTCFullYear();
   const key = formatDate(date);
@@ -100,7 +106,7 @@ function getHoliday(date) {
   return HOLIDAYS[year]?.[key] || null;
 }
 
-// Set initial dates.
+// Set default dates.
 function setDefaultDates() {
   const today = new Date();
 
@@ -126,7 +132,7 @@ function setDefaultDates() {
   inclusiveInput.checked = false;
 }
 
-// Clear results when dates are missing or invalid.
+// Clear result fields.
 function clearResults(message) {
   totalDaysEl.textContent = "—";
   businessDaysEl.textContent = "—";
@@ -159,7 +165,8 @@ function calculate() {
   if (start > end) {
     [start, end] = [end, start];
 
-    notice = "Dates reversed. Earlier date counted first.";
+    notice =
+      "Dates reversed. Earlier date counted first.";
   }
 
   const inclusive = inclusiveInput.checked;
@@ -168,26 +175,29 @@ function calculate() {
     (end.getTime() - start.getTime()) / DAY
   );
 
-  // OFF = elapsed days.
-  // ON = elapsed days plus both endpoints.
+  // OFF: start included, end excluded.
+  // ON: start and end both included.
   const totalDays = difference + (inclusive ? 1 : 0);
 
   let businessDays = 0;
   let holidayDays = 0;
 
-  // OFF: exclude start, include end.
-  // ON: include start and end.
+  // Set the first date to count.
   const current = new Date(start);
 
-  if (!inclusive) {
-    current.setUTCDate(current.getUTCDate() + 1);
-  }
+  // Exclusive end boundary when OFF.
+  // Inclusive end boundary when ON.
+  const limit = new Date(
+    end.getTime() + (inclusive ? DAY : 0)
+  );
 
-  while (current <= end) {
+  // Count calendar dates.
+  while (current < limit) {
     const weekday = current.getUTCDay();
 
     // Sunday = 0, Saturday = 6.
-    const isWeekend = weekday === 0 || weekday === 6;
+    const isWeekend =
+      weekday === 0 || weekday === 6;
 
     if (!isWeekend) {
       const holiday = getHoliday(current);
@@ -199,10 +209,12 @@ function calculate() {
       }
     }
 
-    current.setUTCDate(current.getUTCDate() + 1);
+    current.setUTCDate(
+      current.getUTCDate() + 1
+    );
   }
 
-  // Display results.
+  // Display calculated results.
   totalDaysEl.textContent =
     totalDays.toLocaleString("en-IN");
 
@@ -214,8 +226,8 @@ function calculate() {
       holidayDays.toLocaleString("en-IN");
   }
 
-  // Warn if any part of the selected range is outside
-  // the current holiday database coverage.
+  // Warn when the selected range extends
+  // outside the holiday database coverage.
   const startYear = start.getUTCFullYear();
   const endYear = end.getUTCFullYear();
 
@@ -242,14 +254,17 @@ function resetCalculator() {
 
 // Reset button.
 if (resetButton) {
-  resetButton.addEventListener("click", resetCalculator);
+  resetButton.addEventListener(
+    "click",
+    resetCalculator
+  );
 }
 
 // Initial calculation.
 setDefaultDates();
 calculate();
 
-// Service worker registration.
+// Offline service worker registration.
 if (
   "serviceWorker" in navigator &&
   location.protocol.startsWith("http")
@@ -271,23 +286,29 @@ let installPrompt = null;
 if (installButton) {
   installButton.hidden = true;
 
-  window.addEventListener("beforeinstallprompt", event => {
-    event.preventDefault();
+  window.addEventListener(
+    "beforeinstallprompt",
+    event => {
+      event.preventDefault();
 
-    installPrompt = event;
-    installButton.hidden = false;
-  });
+      installPrompt = event;
+      installButton.hidden = false;
+    }
+  );
 
-  installButton.addEventListener("click", async () => {
-    if (!installPrompt) return;
+  installButton.addEventListener(
+    "click",
+    async () => {
+      if (!installPrompt) return;
 
-    installPrompt.prompt();
+      installPrompt.prompt();
 
-    await installPrompt.userChoice;
+      await installPrompt.userChoice;
 
-    installPrompt = null;
-    installButton.hidden = true;
-  });
+      installPrompt = null;
+      installButton.hidden = true;
+    }
+  );
 
   window.addEventListener("appinstalled", () => {
     installButton.hidden = true;
