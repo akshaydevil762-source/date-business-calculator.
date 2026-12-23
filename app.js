@@ -1,4 +1,3 @@
-  
 "use strict";
 
 // ============================================
@@ -84,9 +83,7 @@ function parseDate(value) {
 
   if (!year || !month || !day) return null;
 
-  const date = new Date(
-    Date.UTC(year, month - 1, day)
-  );
+  const date = new Date(Date.UTC(year, month - 1, day));
 
   if (
     date.getUTCFullYear() !== year ||
@@ -101,25 +98,15 @@ function parseDate(value) {
 
 function formatDateKey(date) {
   const year = date.getUTCFullYear();
-
-  const month = String(
-    date.getUTCMonth() + 1
-  ).padStart(2, "0");
-
-  const day = String(
-    date.getUTCDate()
-  ).padStart(2, "0");
+  const month = String(date.getUTCMonth() + 1).padStart(2, "0");
+  const day = String(date.getUTCDate()).padStart(2, "0");
 
   return `${year}-${month}-${day}`;
 }
 
 function addDays(date, amount) {
   const result = new Date(date);
-
-  result.setUTCDate(
-    result.getUTCDate() + amount
-  );
-
+  result.setUTCDate(result.getUTCDate() + amount);
   return result;
 }
 
@@ -129,8 +116,24 @@ function getHoliday(date) {
 
 function isWeekend(date) {
   const weekday = date.getUTCDay();
-
   return weekday === 0 || weekday === 6;
+}
+
+// ============================================
+// DISPLAY HELPERS
+// Skip missing elements instead of crashing
+// ============================================
+
+function setText(element, text) {
+  if (element) {
+    element.textContent = text;
+  }
+}
+
+function showResults(total, business, holidays) {
+  setText(totalDaysEl, total.toLocaleString("en-IN"));
+  setText(businessDaysEl, business.toLocaleString("en-IN"));
+  setText(holidayDaysEl, holidays.toLocaleString("en-IN"));
 }
 
 // ============================================
@@ -140,68 +143,38 @@ function isWeekend(date) {
 function calculateDates() {
   const start = parseDate(startInput.value);
   const end = parseDate(endInput.value);
-
   const inclusive = inclusiveInput.checked;
-
-  // Reset displayed results.
-  totalDaysEl.textContent = "0";
-  businessDaysEl.textContent = "0";
-
-  if (holidayDaysEl) {
-    holidayDaysEl.textContent = "0";
-  }
-
-  dateNotice.textContent = "";
 
   // Require both dates.
   if (!start || !end) {
-    dateNotice.textContent =
-      "Select both start and end dates.";
-
+    showResults(0, 0, 0);
+    setText(dateNotice, "Select both start and end dates.");
     return;
   }
 
   // Normalize reversed ranges.
-  let firstDate = start;
-  let lastDate = end;
-  let reversed = false;
-
-  if (start > end) {
-    firstDate = end;
-    lastDate = start;
-    reversed = true;
-  }
+  const reversed = start > end;
+  const firstDate = reversed ? end : start;
+  const lastDate = reversed ? start : end;
 
   // Calculate calendar-day difference.
   const difference = Math.round(
-    (lastDate.getTime() - firstDate.getTime()) /
-    86400000
+    (lastDate.getTime() - firstDate.getTime()) / 86400000
   );
 
   // OFF: include start, exclude end.
   // ON: include both dates.
-  const totalDays = difference + (
-    inclusive ? 1 : 0
-  );
+  const totalDays = difference + (inclusive ? 1 : 0);
+  const stopDate = inclusive ? addDays(lastDate, 1) : lastDate;
 
   let businessDays = 0;
   let holidayDays = 0;
-
-  // Always include the start date.
   let current = new Date(firstDate);
-
-  // ON includes the end date.
-  // OFF excludes the end date.
-  const stopDate = inclusive
-    ? addDays(lastDate, 1)
-    : lastDate;
 
   // Count each included date.
   while (current < stopDate) {
-    const holiday = getHoliday(current);
-
     if (!isWeekend(current)) {
-      if (holiday) {
+      if (getHoliday(current)) {
         holidayDays++;
       } else {
         businessDays++;
@@ -211,25 +184,9 @@ function calculateDates() {
     current = addDays(current, 1);
   }
 
-  // ==========================================
-  // DISPLAY RESULTS
-  // ==========================================
+  showResults(totalDays, businessDays, holidayDays);
 
-  totalDaysEl.textContent =
-    totalDays.toLocaleString("en-IN");
-
-  businessDaysEl.textContent =
-    businessDays.toLocaleString("en-IN");
-
-  if (holidayDaysEl) {
-    holidayDaysEl.textContent =
-      holidayDays.toLocaleString("en-IN");
-  }
-
-  // ==========================================
-  // NOTICES
-  // ==========================================
-
+  // Notices
   const messages = [];
 
   if (reversed) {
@@ -238,21 +195,16 @@ function calculateDates() {
     );
   }
 
-  const startYear = firstDate.getUTCFullYear();
-  const endYear = lastDate.getUTCFullYear();
-
-  if (startYear < 2026 || endYear > 2027) {
+  if (
+    firstDate.getUTCFullYear() < 2026 ||
+    lastDate.getUTCFullYear() > 2027
+  ) {
     messages.push(
       "Holiday database currently covers configured dates in 2026–2027. Other dates use weekday-only calculations."
     );
   }
 
-  if (messages.length === 0) {
-    dateNotice.textContent =
-      "Calculation completed.";
-  } else {
-    dateNotice.textContent = messages.join(" ");
-  }
+  setText(dateNotice, messages.join(" ") || "Calculation completed.");
 }
 
 // ============================================
@@ -264,40 +216,27 @@ function resetDates() {
   endInput.value = "";
   inclusiveInput.checked = false;
 
-  totalDaysEl.textContent = "0";
-  businessDaysEl.textContent = "0";
-
-  if (holidayDaysEl) {
-    holidayDaysEl.textContent = "0";
-  }
-
-  dateNotice.textContent =
-    "Choose dates to begin a new calculation.";
+  showResults(0, 0, 0);
+  setText(dateNotice, "Choose dates to begin a new calculation.");
 }
 
 // ============================================
 // LIVE CALCULATION
 // ============================================
 
-startInput.addEventListener(
-  "input",
-  calculateDates
-);
+[startInput, endInput, inclusiveInput].forEach(element => {
+  element.addEventListener("input", calculateDates);
+  element.addEventListener("change", calculateDates);
+});
 
-endInput.addEventListener(
-  "input",
-  calculateDates
-);
+// Recalculate after the browser restores form values.
+window.addEventListener("pageshow", () => {
+  setTimeout(calculateDates, 0);
+});
 
-inclusiveInput.addEventListener(
-  "change",
-  calculateDates
-);
-
-resetButton.addEventListener(
-  "click",
-  resetDates
-);
+if (resetButton) {
+  resetButton.addEventListener("click", resetDates);
+}
 
 // ============================================
 // PWA SERVICE WORKER
@@ -308,10 +247,7 @@ if ("serviceWorker" in navigator) {
     navigator.serviceWorker
       .register("./sw.js")
       .catch(error => {
-        console.error(
-          "Service worker registration failed:",
-          error
-        );
+        console.error("Service worker registration failed:", error);
       });
   });
 }
@@ -322,47 +258,34 @@ if ("serviceWorker" in navigator) {
 
 let deferredInstallPrompt = null;
 
-window.addEventListener(
-  "beforeinstallprompt",
-  event => {
-    event.preventDefault();
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
 
-    deferredInstallPrompt = event;
-
-    if (installButton) {
-      installButton.hidden = false;
-    }
+  if (installButton) {
+    installButton.hidden = false;
   }
-);
+});
 
 if (installButton) {
-  installButton.addEventListener(
-    "click",
-    async () => {
-      if (!deferredInstallPrompt) {
-        return;
-      }
+  installButton.addEventListener("click", async () => {
+    if (!deferredInstallPrompt) return;
 
-      deferredInstallPrompt.prompt();
-
-      await deferredInstallPrompt.userChoice;
-
-      deferredInstallPrompt = null;
-      installButton.hidden = true;
-    }
-  );
-}
-
-window.addEventListener(
-  "appinstalled",
-  () => {
-    if (installButton) {
-      installButton.hidden = true;
-    }
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
 
     deferredInstallPrompt = null;
+    installButton.hidden = true;
+  });
+}
+
+window.addEventListener("appinstalled", () => {
+  if (installButton) {
+    installButton.hidden = true;
   }
-);
+
+  deferredInstallPrompt = null;
+});
 
 // ============================================
 // INITIAL STATE
