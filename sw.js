@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "cineflash-datecalc-v3";
+const CACHE_NAME = "cineflash-datecalc-v4";
 
 const APP_FILES = [
   "./",
