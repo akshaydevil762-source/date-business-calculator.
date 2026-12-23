@@ -1,8 +1,9 @@
+
 {
   "id": "./",
-  "name": "CINEFLASH_X Date Intelligence",
-  "short_name": "CINEFLASH_X",
-  "description": "CINEFLASH_X cinematic date and business days calculator.",
+  "name": "CFX Calendar Calculation",
+  "short_name": "CFX Calendar",
+  "description": "CINEFLASH_X calendar calculator for dates, business days and holidays.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
