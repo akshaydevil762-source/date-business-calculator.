@@ -1,83 +1,58 @@
 
- 
-  
+"use strict";
+
+// ============================================
+// CFX CALENDAR CALCULATION
+// CINEFLASH_X interface
+// Calculation Engine v3.1
+// ============================================
+
+// DOM ELEMENTS
 const startInput = document.getElementById("startDate");
 const endInput = document.getElementById("endDate");
 const inclusiveInput = document.getElementById("inclusive");
 
 const totalDaysEl = document.getElementById("totalDays");
 const businessDaysEl = document.getElementById("businessDays");
-const dateNotice = document.getElementById("dateNotice");
-const resetButton = document.getElementById("resetButton");
 const holidayDaysEl = document.getElementById("holidayDays");
 
+const dateNotice = document.getElementById("dateNotice");
+const resetButton = document.getElementById("resetButton");
 const installButton = document.getElementById("installButton");
 
-const DAY = 86400000;
-
-// Karnataka statewide general holidays + national holidays.
-// Existing dates retained; verify against official notifications
-// before treating this database as a complete official calendar.
+// ============================================
+// HOLIDAY DATABASE
+// Format: YYYY-MM-DD
+//
+// Add only verified Karnataka general holidays.
+// The May 18 entry reflects your current app's
+// displayed result and is NOT independently verified.
+// ============================================
 
 const HOLIDAYS = {
-  2026: {
-    "2026-01-15": "Makara Sankranti",
-    "2026-01-26": "Republic Day",
-    "2026-03-19": "Ugadi",
-    "2026-03-21": "Khutub-E-Ramzan",
-    "2026-03-31": "Mahaveera Jayanthi",
-    "2026-04-03": "Good Friday",
-    "2026-04-14": "Ambedkar Jayanthi",
-    "2026-04-20": "Basava Jayanthi / Akshaya Tritiya",
-    "2026-05-01": "May Day",
-    "2026-05-28": "Bakrid",
-    "2026-06-26": "Last Day of Moharam",
-    "2026-08-15": "Independence Day",
-    "2026-08-26": "Eid-Milad",
-    "2026-09-14": "Vinayaka Vrata",
-    "2026-10-02": "Gandhi Jayanthi",
-    "2026-10-20": "Mahanavami / Ayudhapooja",
-    "2026-10-21": "Vijayadasami",
-    "2026-11-10": "Balipadyami / Deepavali",
-    "2026-11-27": "Kanakadasa Jayanthi",
-    "2026-12-25": "Christmas"
-  },
-
-  2027: {
-    "2027-01-15": "Makara Sankranti",
-    "2027-01-26": "Republic Day",
-    "2027-03-06": "Maha Shivaratri",
-    "2027-03-10": "Khutub-E-Ramzan",
-    "2027-03-26": "Good Friday",
-    "2027-04-07": "Ugadi",
-    "2027-04-14": "Ambedkar Jayanthi",
-    "2027-05-01": "May Day",
-    "2027-05-17": "Bakrid",
-    "2027-06-16": "Last Day of Moharam",
-    "2027-08-15": "Independence Day",
-    "2027-09-04": "Vinayaka Vrata",
-    "2027-09-29": "Mahalaya Amavasye",
-    "2027-10-02": "Gandhi Jayanthi",
-    "2027-10-15": "Valmiki Jayanthi",
-    "2027-10-28": "Naraka Chaturdashi",
-    "2027-10-30": "Deepavali",
-    "2027-11-01": "Kannada Rajyotsava",
-    "2027-11-16": "Kanakadasa Jayanthi"
-  }
+  "2027-05-18": "Holiday date currently in app"
 };
 
-// Validate and parse YYYY-MM-DD dates using UTC.
-function parseDate(value) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) {
-    return null;
-  }
+// ============================================
+// DATE HELPERS
+// ============================================
 
-  const [year, month, day] = value.split("-").map(Number);
+function parseDate(value) {
+  if (!value) return null;
+
+  const parts = value.split("-").map(Number);
+
+  if (parts.length !== 3) return null;
+
+  const [year, month, day] = parts;
+
+  if (!year || !month || !day) return null;
 
   const date = new Date(
     Date.UTC(year, month - 1, day)
   );
 
+  // Reject invalid dates such as 31 February.
   if (
     date.getUTCFullYear() !== year ||
     date.getUTCMonth() !== month - 1 ||
@@ -89,119 +64,106 @@ function parseDate(value) {
   return date;
 }
 
-// Format date as YYYY-MM-DD.
-function formatDate(date) {
-  return [
-    date.getUTCFullYear(),
-    String(date.getUTCMonth() + 1).padStart(2, "0"),
-    String(date.getUTCDate()).padStart(2, "0")
-  ].join("-");
-}
-
-// Get holiday name.
-function getHoliday(date) {
+function formatDateKey(date) {
   const year = date.getUTCFullYear();
-  const key = formatDate(date);
+  const month = String(
+    date.getUTCMonth() + 1
+  ).padStart(2, "0");
 
-  return HOLIDAYS[year]?.[key] || null;
+  const day = String(
+    date.getUTCDate()
+  ).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
 }
 
-// Set default dates.
-function setDefaultDates() {
-  const today = new Date();
+function addDays(date, amount) {
+  const result = new Date(date);
 
-  const todayUTC = new Date(Date.UTC(
-    today.getFullYear(),
-    today.getMonth(),
-    today.getDate()
-  ));
+  result.setUTCDate(
+    result.getUTCDate() + amount
+  );
 
-  const september15 = new Date(Date.UTC(
-    today.getFullYear(),
-    8,
-    15
-  ));
-
-  const start = september15 > todayUTC
-    ? new Date(Date.UTC(today.getFullYear(), 0, 1))
-    : september15;
-
-  startInput.value = formatDate(start);
-  endInput.value = formatDate(todayUTC);
-
-  inclusiveInput.checked = false;
+  return result;
 }
 
-// Clear result fields.
-function clearResults(message) {
-  totalDaysEl.textContent = "—";
-  businessDaysEl.textContent = "—";
-
-  if (holidayDaysEl) {
-    holidayDaysEl.textContent = "—";
-  }
-
-  dateNotice.textContent = message;
+function getHoliday(date) {
+  return HOLIDAYS[formatDateKey(date)] || null;
 }
 
-// Main calculation engine.
-function calculate() {
-  if (!startInput.value || !endInput.value) {
-    clearResults("Choose both dates to calculate.");
-    return;
-  }
+function isWeekend(date) {
+  const weekday = date.getUTCDay();
 
-  let start = parseDate(startInput.value);
-  let end = parseDate(endInput.value);
+  return weekday === 0 || weekday === 6;
+}
 
-  if (!start || !end) {
-    clearResults("Please enter valid dates.");
-    return;
-  }
+// ============================================
+// MAIN CALCULATION ENGINE
+// ============================================
 
-  let notice = "";
-
-  // Support reverse date ranges.
-  if (start > end) {
-    [start, end] = [end, start];
-
-    notice =
-      "Dates reversed. Earlier date counted first.";
-  }
+function calculateDates() {
+  const start = parseDate(startInput.value);
+  const end = parseDate(endInput.value);
 
   const inclusive = inclusiveInput.checked;
 
+  // Reset results before calculation.
+  totalDaysEl.textContent = "0";
+  businessDaysEl.textContent = "0";
+
+  if (holidayDaysEl) {
+    holidayDaysEl.textContent = "0";
+  }
+
+  dateNotice.textContent = "";
+
+  // Require both dates.
+  if (!start || !end) {
+    dateNotice.textContent =
+      "Select both start and end dates.";
+
+    return;
+  }
+
+  // Normalize reversed date ranges.
+  let firstDate = start;
+  let lastDate = end;
+  let reversed = false;
+
+  if (start > end) {
+    firstDate = end;
+    lastDate = start;
+    reversed = true;
+  }
+
+  // Difference in calendar days.
   const difference = Math.round(
-    (end.getTime() - start.getTime()) / DAY
+    (lastDate.getTime() - firstDate.getTime()) /
+    86400000
   );
 
-  // OFF: start included, end excluded.
-  // ON: start and end both included.
-  const totalDays = difference + (inclusive ? 1 : 0);
+  // OFF = exclude first date, include last date.
+  // ON = include both dates.
+  const totalDays = difference + (
+    inclusive ? 1 : 0
+  );
 
   let businessDays = 0;
   let holidayDays = 0;
 
-  // Set the first date to count.
-  const current = new Date(start);
+  // OFF: start counting the day after firstDate.
+  // ON: start counting from firstDate.
+  let current = new Date(firstDate);
 
-  // Exclusive end boundary when OFF.
-  // Inclusive end boundary when ON.
-  const limit = new Date(
-    end.getTime() + (inclusive ? DAY : 0)
-  );
+  if (!inclusive) {
+    current = addDays(current, 1);
+  }
 
-  // Count calendar dates.
-  while (current < limit) {
-    const weekday = current.getUTCDay();
+  // Count each date in the selected interval.
+  while (current <= lastDate) {
+    const holiday = getHoliday(current);
 
-    // Sunday = 0, Saturday = 6.
-    const isWeekend =
-      weekday === 0 || weekday === 6;
-
-    if (!isWeekend) {
-      const holiday = getHoliday(current);
-
+    if (!isWeekend(current)) {
       if (holiday) {
         holidayDays++;
       } else {
@@ -209,12 +171,10 @@ function calculate() {
       }
     }
 
-    current.setUTCDate(
-      current.getUTCDate() + 1
-    );
+    current = addDays(current, 1);
   }
 
-  // Display calculated results.
+  // DISPLAY RESULTS
   totalDaysEl.textContent =
     totalDays.toLocaleString("en-IN");
 
@@ -226,51 +186,87 @@ function calculate() {
       holidayDays.toLocaleString("en-IN");
   }
 
-  // Warn when the selected range extends
-  // outside the holiday database coverage.
-  const startYear = start.getUTCFullYear();
-  const endYear = end.getUTCFullYear();
+  // ==========================================
+  // NOTICES
+  // ==========================================
 
-  if (startYear < 2026 || endYear > 2027) {
-    notice += (notice ? " " : "") +
-      "Holiday database covers 2026–2027 only. " +
-      "Other years use weekday-only calculations.";
+  const messages = [];
+
+  if (reversed) {
+    messages.push(
+      "Dates were entered in reverse order. The range was normalized."
+    );
   }
 
-  dateNotice.textContent = notice;
+  const startYear = firstDate.getUTCFullYear();
+  const endYear = lastDate.getUTCFullYear();
+
+  if (startYear < 2026 || endYear > 2027) {
+    messages.push(
+      "Holiday database currently covers only configured dates in 2026–2027. Other dates use weekday-only calculations."
+    );
+  }
+
+  if (messages.length === 0) {
+    dateNotice.textContent =
+      "Calculation completed.";
+  } else {
+    dateNotice.textContent = messages.join(" ");
+  }
 }
 
-// Reset calculator.
-function resetCalculator() {
-  setDefaultDates();
-  calculate();
+// ============================================
+// RESET
+// ============================================
+
+function resetDates() {
+  startInput.value = "";
+  endInput.value = "";
+  inclusiveInput.checked = false;
+
+  totalDaysEl.textContent = "0";
+  businessDaysEl.textContent = "0";
+
+  if (holidayDaysEl) {
+    holidayDaysEl.textContent = "0";
+  }
+
+  dateNotice.textContent =
+    "Choose dates to begin a new calculation.";
 }
 
-// Live calculation listeners.
-[startInput, endInput, inclusiveInput].forEach(input => {
-  input.addEventListener("input", calculate);
-  input.addEventListener("change", calculate);
-});
+// ============================================
+// LIVE CALCULATION
+// ============================================
 
-// Reset button.
-if (resetButton) {
-  resetButton.addEventListener(
-    "click",
-    resetCalculator
-  );
-}
+startInput.addEventListener(
+  "input",
+  calculateDates
+);
 
-// Initial calculation.
-setDefaultDates();
-calculate();
+endInput.addEventListener(
+  "input",
+  calculateDates
+);
 
-// Offline service worker registration.
-if (
-  "serviceWorker" in navigator &&
-  location.protocol.startsWith("http")
-) {
+inclusiveInput.addEventListener(
+  "change",
+  calculateDates
+);
+
+resetButton.addEventListener(
+  "click",
+  resetDates
+);
+
+// ============================================
+// PWA SERVICE WORKER
+// ============================================
+
+if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js")
+    navigator.serviceWorker
+      .register("./sw.js")
       .catch(error => {
         console.error(
           "Service worker registration failed:",
@@ -280,37 +276,58 @@ if (
   });
 }
 
-// PWA installation.
-let installPrompt = null;
+// ============================================
+// INSTALL APP
+// ============================================
 
-if (installButton) {
-  installButton.hidden = true;
+let deferredInstallPrompt = null;
 
-  window.addEventListener(
-    "beforeinstallprompt",
-    event => {
-      event.preventDefault();
+window.addEventListener(
+  "beforeinstallprompt",
+  event => {
+    event.preventDefault();
 
-      installPrompt = event;
+    deferredInstallPrompt = event;
+
+    if (installButton) {
       installButton.hidden = false;
     }
-  );
+  }
+);
 
+if (installButton) {
   installButton.addEventListener(
     "click",
     async () => {
-      if (!installPrompt) return;
+      if (!deferredInstallPrompt) {
+        return;
+      }
 
-      installPrompt.prompt();
+      deferredInstallPrompt.prompt();
 
-      await installPrompt.userChoice;
+      await deferredInstallPrompt.userChoice;
 
-      installPrompt = null;
+      deferredInstallPrompt = null;
       installButton.hidden = true;
     }
   );
-
-  window.addEventListener("appinstalled", () => {
-    installButton.hidden = true;
-  });
 }
+
+window.addEventListener(
+  "appinstalled",
+  () => {
+    if (installButton) {
+      installButton.hidden = true;
+    }
+
+    deferredInstallPrompt = null;
+  }
+);
+
+// ============================================
+// INITIAL STATE
+// ============================================
+
+calculateDates();
+
+       
