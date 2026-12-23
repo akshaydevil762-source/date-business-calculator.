@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ScriptForge — Professional Scriptwriting Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <!-- ===================== SIDEBAR ===================== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="30" height="30" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="4" y="6" width="26" height="30" rx="1.5" fill="var(--ink)" opacity="0.08"/>
+          <rect x="8" y="4" width="26" height="30" rx="1.5" fill="var(--accent)"/>
+          <line x1="13" y1="12" x2="29" y2="12" stroke="var(--paper)" stroke-width="1.4"/>
+          <line x1="13" y1="17" x2="29" y2="17" stroke="var(--paper)" stroke-width="1.4"/>
+          <line x1="13" y1="22" x2="24" y2="22" stroke="var(--paper)" stroke-width="1.4"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <span class="brand-name">ScriptForge</span>
+        <span class="brand-tagline">Turn Your Ideas Into Stories.</span>
+      </div>
+      <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">&times;</button>
+    </div>
+
+    <nav class="nav" aria-label="Primary">
+      <button class="nav-item active" data-view="dashboard"><span class="nav-icon">🏠</span><span>Dashboard</span></button>
+      <button class="nav-item" data-view="library"><span class="nav-icon">📄</span><span>My Scripts</span></button>
+      <button class="nav-item" data-view="editor"><span class="nav-icon">✍️</span><span>Editor</span></button>
+      <button class="nav-item" data-view="characters"><span class="nav-icon">🎭</span><span>Characters</span></button>
+      <button class="nav-item" data-view="scenes"><span class="nav-icon">🎬</span><span>Scenes</span></button>
+      <button class="nav-item" data-view="structure"><span class="nav-icon">📚</span><span>Story Structure</span></button>
+      <button class="nav-item" data-view="notes"><span class="nav-icon">📝</span><span>Notes</span></button>
+      <button class="nav-item" data-view="statistics"><span class="nav-icon">📊</span><span>Statistics</span></button>
+      <button class="nav-item" data-view="assistant"><span class="nav-icon">✨</span><span>AI Assistant</span></button>
+      <button class="nav-item" data-view="settings"><span class="nav-icon">⚙️</span><span>Settings</span></button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="current-script-chip" id="currentScriptChip" hidden>
+        <span class="chip-label">Currently editing</span>
+        <span class="chip-title" id="currentScriptTitle">—</span>
+      </div>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <span id="themeIcon">🌙</span> <span id="themeLabel">Dark mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="sidebar-scrim" id="sidebarScrim"></div>
+
+  <!-- ===================== MAIN ===================== -->
+  <div class="main">
+
+    <header class="topbar">
+      <button class="hamburger" id="hamburger" aria-label="Open menu">☰</button>
+      <div class="topbar-search">
+        <span class="search-icon">🔎</span>
+        <input type="search" id="globalSearch" placeholder="Search scripts, characters, scenes, notes…" aria-label="Global search">
+      </div>
+      <div class="topbar-status" id="saveStatus"><span class="save-dot"></span><span id="saveStatusText">Saved</span></div>
+    </header>
+
+    <main class="view-container" id="viewContainer">
+
+      <!-- ============ DASHBOARD VIEW ============ -->
+      <section class="view" id="view-dashboard" data-view="dashboard">
+        <div class="view-head">
+          <div>
+            <h1 id="dashboardGreeting">Good afternoon, Writer 👋</h1>
+            <p class="subtitle">Continue creating your next great story.</p>
+          </div>
+          <button class="btn btn-primary" id="newScriptBtnTop">+ New Script</button>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-card">
+            <span class="stat-num" id="statTotal">0</span>
+            <span class="stat-label">Scripts</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num" id="statDraft">0</span>
+            <span class="stat-label">Drafts</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num" id="statCompleted">0</span>
+            <span class="stat-label">Completed</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num" id="statProgress">0</span>
+            <span class="stat-label">In Progress</span>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h2>Recent Scripts</h2>
+        </div>
+        <div class="script-grid" id="recentScriptsGrid"></div>
+      </section>
+
+      <!-- ============ LIBRARY VIEW ============ -->
+      <section class="view" id="view-library" data-view="library">
+        <div class="view-head">
+          <div>
+            <h1>My Scripts</h1>
+            <p class="subtitle">Every screenplay, all in one library.</p>
+          </div>
+          <button class="btn btn-primary" id="newScriptBtnLib">+ New Script</button>
+        </div>
+
+        <div class="toolbar-row">
+          <input type="search" id="librarySearch" class="input" placeholder="Search your scripts…">
+          <select id="libraryGenreFilter" class="input select">
+            <option value="">All Genres</option>
+          </select>
+          <select id="libraryStatusFilter" class="input select">
+            <option value="">All Statuses</option>
+            <option value="Draft">Draft</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+            <option value="Archived">Archived</option>
+          </select>
+          <select id="librarySort" class="input select">
+            <option value="modified-desc">Last Modified</option>
+            <option value="created-desc">Date Created</option>
+            <option value="title-asc">Title A–Z</option>
+            <option value="title-desc">Title Z–A</option>
+          </select>
+        </div>
+
+        <div class="script-grid" id="libraryGrid"></div>
+      </section>
+
+      <!-- ============ EDITOR VIEW ============ -->
+      <section class="view" id="view-editor" data-view="editor">
+        <div class="editor-shell" id="editorShell">
+
+          <div class="editor-toolbar" id="editorToolbar">
+            <div class="toolbar-group">
+              <button class="tbtn" id="tbSave" title="Save (Ctrl+S)">💾 Save</button>
+              <button class="tbtn" id="tbUndo" title="Undo (Ctrl+Z)">↶ Undo</button>
+              <button class="tbtn" id="tbRedo" title="Redo (Ctrl+Y)">↷ Redo</button>
+            </div>
+            <div class="toolbar-divider"></div>
+            <div class="toolbar-group">
+              <button class="tbtn" id="tbBold" title="Bold"><b>B</b></button>
+              <button class="tbtn" id="tbItalic" title="Italic"><i>I</i></button>
+              <button class="tbtn" id="tbUnderline" title="Underline"><u>U</u></button>
+            </div>
+            <div class="toolbar-divider"></div>
+            <div class="toolbar-group">
+              <button class="tbtn" id="tbFind" title="Find (Ctrl+F)">🔎 Find</button>
+              <button class="tbtn" id="tbReplace" title="Find &amp; Replace">🔁 Replace</button>
+            </div>
+            <div class="toolbar-divider"></div>
+            <div class="toolbar-group toolbar-counts">
+              <span id="tbWordCount">0 words</span>
+              <span id="tbSceneCount">0 scenes</span>
+            </div>
+            <div class="toolbar-spacer"></div>
+            <div class="toolbar-group">
+              <button class="tbtn" id="tbPreview" title="Preview">📖 Preview</button>
+              <button class="tbtn" id="tbExport" title="Export">⬇ Export</button>
+              <button class="tbtn" id="tbFullscreen" title="Fullscreen (F11)">⛶ Fullscreen</button>
+            </div>
+          </div>
+
+          <div class="find-bar" id="findBar" hidden>
+            <input type="text" id="findInput" class="input" placeholder="Find…">
+            <span id="findCount" class="find-count">0/0</span>
+            <button class="tbtn" id="findPrev">↑</button>
+            <button class="tbtn" id="findNext">↓</button>
+            <input type="text" id="replaceInput" class="input" placeholder="Replace with…" hidden>
+            <button class="tbtn" id="replaceOneBtn" hidden>Replace</button>
+            <button class="tbtn" id="replaceAllBtn" hidden>Replace All</button>
+            <button class="tbtn" id="findClose">✕</button>
+          </div>
+
+          <div class="editor-body">
+
+            <aside class="editor-sidebar" id="editorSidebar">
+              <div class="es-tabs">
+                <button class="es-tab active" data-panel="scenes">Scenes</button>
+                <button class="es-tab" data-panel="elements">Elements</button>
+              </div>
+
+              <div class="es-panel" id="panel-scenes">
+                <div class="es-panel-actions">
+                  <button class="btn btn-small" id="addSceneBtn">+ Add Scene</button>
+                </div>
+                <ol class="scene-list" id="sceneList"></ol>
+              </div>
+
+              <div class="es-panel" id="panel-elements" hidden>
+                <p class="es-hint">Select an element type, then type. Formatting is applied automatically as you write.</p>
+                <div class="element-picker" id="elementPicker">
+                  <button class="el-btn active" data-el="scene-heading">Scene Heading</button>
+                  <button class="el-btn" data-el="action">Action</button>
+                  <button class="el-btn" data-el="character">Character</button>
+                  <button class="el-btn" data-el="dialogue">Dialogue</button>
+                  <button class="el-btn" data-el="parenthetical">Parenthetical</button>
+                  <button class="el-btn" data-el="transition">Transition</button>
+                  <button class="el-btn" data-el="shot">Shot</button>
+                </div>
+              </div>
+            </aside>
+
+            <div class="editor-page-wrap">
+              <div class="script-title-row">
+                <input type="text" id="scriptTitleInput" class="script-title-input" placeholder="Untitled Script">
+                <span class="badge" id="scriptStatusBadge">Draft</span>
+              </div>
+              <div class="script-page" id="scriptPage" contenteditable="true" spellcheck="false" aria-label="Screenplay editor"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PREVIEW VIEW ============ -->
+      <section class="view" id="view-preview" data-view="preview">
+        <div class="preview-toolbar">
+          <button class="btn" id="backToEditorBtn">← Back to Editor</button>
+          <button class="btn btn-primary" id="printFromPreviewBtn">🖨 Print / Save as PDF</button>
+        </div>
+        <div class="preview-scroll">
+          <div class="screenplay-page" id="previewPage"></div>
+        </div>
+      </section>
+
+      <!-- ============ CHARACTERS VIEW ============ -->
+      <section class="view" id="view-characters" data-view="characters">
+        <div class="view-head">
+          <div>
+            <h1>Characters</h1>
+            <p class="subtitle" id="charactersSubtitle">Build the people who live in your story.</p>
+          </div>
+          <button class="btn btn-primary" id="addCharacterBtn">+ Add Character</button>
+        </div>
+        <div class="card-grid" id="characterGrid"></div>
+
+        <div class="section-head">
+          <h2>Relationships</h2>
+        </div>
+        <div class="relationships-panel" id="relationshipsPanel">
+          <div class="rel-form">
+            <select id="relFrom" class="input select"></select>
+            <select id="relType" class="input select">
+              <option>Friend</option>
+              <option>Enemy</option>
+              <option>Family</option>
+              <option>Partner</option>
+              <option>Mentor</option>
+              <option>Rival</option>
+            </select>
+            <select id="relTo" class="input select"></select>
+            <button class="btn btn-small" id="addRelBtn">+ Add Relationship</button>
+          </div>
+          <ul class="rel-list" id="relList"></ul>
+        </div>
+      </section>
+
+      <!-- ============ SCENES VIEW ============ -->
+      <section class="view" id="view-scenes" data-view="scenes">
+        <div class="view-head">
+          <div>
+            <h1>Scenes</h1>
+            <p class="subtitle">Organize and reorder your screenplay's scenes.</p>
+          </div>
+          <button class="btn btn-primary" id="addSceneBtnMain">+ Add Scene</button>
+        </div>
+        <ol class="scene-manage-list" id="sceneManageList"></ol>
+      </section>
+
+      <!-- ============ STORY STRUCTURE VIEW ============ -->
+      <section class="view" id="view-structure" data-view="structure">
+        <div class="view-head">
+          <div>
+            <h1>Story Structure</h1>
+            <p class="subtitle">Map your plot against a proven structural template.</p>
+          </div>
+          <select id="structureTemplateSelect" class="input select">
+            <option value="three-act">Three-Act Structure</option>
+            <option value="heros-journey">Hero's Journey</option>
+            <option value="save-the-cat">Save the Cat</option>
+            <option value="custom">Custom</option>
+          </select>
+        </div>
+        <div class="structure-list" id="structureList"></div>
+        <button class="btn btn-small" id="addCustomBeatBtn" hidden>+ Add Beat</button>
+      </section>
+
+      <!-- ============ NOTES VIEW ============ -->
+      <section class="view" id="view-notes" data-view="notes">
+        <div class="view-head">
+          <div>
+            <h1>Story Notes</h1>
+            <p class="subtitle">Ideas, plot points, dialogue snippets, research — captured as they come.</p>
+          </div>
+          <button class="btn btn-primary" id="addNoteBtn">+ Add Note</button>
+        </div>
+        <div class="notes-tabs" id="notesTabs">
+          <button class="note-tab active" data-cat="Story Ideas">Story Ideas</button>
+          <button class="note-tab" data-cat="Plot Points">Plot Points</button>
+          <button class="note-tab" data-cat="Dialogue Ideas">Dialogue Ideas</button>
+          <button class="note-tab" data-cat="Research">Research</button>
+          <button class="note-tab" data-cat="Locations">Locations</button>
+          <button class="note-tab" data-cat="Props">Props</button>
+          <button class="note-tab" data-cat="Important Notes">Important Notes</button>
+        </div>
+        <div class="notes-grid" id="notesGrid"></div>
+      </section>
+
+      <!-- ============ STATISTICS VIEW ============ -->
+      <section class="view" id="view-statistics" data-view="statistics">
+        <div class="view-head">
+          <div>
+            <h1>Writing Statistics</h1>
+            <p class="subtitle">A live read on the script you're currently working on.</p>
+          </div>
+        </div>
+        <div class="stat-grid stat-grid-wide" id="statsGridWide"></div>
+      </section>
+
+      <!-- ============ AI ASSISTANT VIEW ============ -->
+      <section class="view" id="view-assistant" data-view="assistant">
+        <div class="view-head">
+          <div>
+            <h1>AI Writing Assistant</h1>
+            <p class="subtitle">Simulated locally for now — built to plug into a real model later.</p>
+          </div>
+        </div>
+
+        <div class="assistant-ask">
+          <input type="text" id="assistantInput" class="input" placeholder="What would you like help with?">
+          <button class="btn" id="assistantGenerateBtn">Generate</button>
+          <button class="btn" id="assistantImproveBtn">Improve</button>
+          <button class="btn" id="assistantRewriteBtn">Rewrite</button>
+        </div>
+
+        <div class="assistant-actions" id="assistantActions">
+          <button class="ai-action" data-action="idea">Generate Story Idea</button>
+          <button class="ai-action" data-action="character">Generate Character</button>
+          <button class="ai-action" data-action="scene">Generate Scene</button>
+          <button class="ai-action" data-action="dialogue-improve">Improve Dialogue</button>
+          <button class="ai-action" data-action="rewrite">Rewrite Scene</button>
+          <button class="ai-action" data-action="twist">Create Plot Twist</button>
+          <button class="ai-action" data-action="synopsis">Generate Synopsis</button>
+          <button class="ai-action" data-action="continue">Continue Scene</button>
+          <button class="ai-action" data-action="natural">Make Dialogue More Natural</button>
+        </div>
+
+        <div class="assistant-output" id="assistantOutput"></div>
+
+        <div class="section-head"><h2>Story Idea Generator</h2></div>
+        <div class="generator-form">
+          <select id="ideaGenre" class="input select">
+            <option>Action</option><option>Comedy</option><option>Horror</option>
+            <option>Romance</option><option>Thriller</option><option>Sci-Fi</option><option>Drama</option>
+          </select>
+          <select id="ideaSetting" class="input select">
+            <option>City</option><option>Village</option><option>School</option><option>Hospital</option>
+            <option>Space</option><option>Future</option><option>Historical</option><option>Other</option>
+          </select>
+          <button class="btn btn-primary" id="generateStoryBtn">Generate Story</button>
+        </div>
+        <div class="generator-output" id="storyIdeaOutput"></div>
+
+        <div class="section-head"><h2>Dialogue Generator</h2></div>
+        <div class="generator-form generator-form-wrap">
+          <input type="text" id="dlgChar1" class="input" placeholder="Character 1 name">
+          <input type="text" id="dlgChar2" class="input" placeholder="Character 2 name">
+          <input type="text" id="dlgSituation" class="input" placeholder="Situation (e.g. reunion after years apart)">
+          <select id="dlgEmotion" class="input select">
+            <option>Tense</option><option>Joyful</option><option>Sad</option><option>Angry</option>
+            <option>Nervous</option><option>Romantic</option><option>Suspicious</option>
+          </select>
+          <button class="btn btn-primary" id="generateDialogueBtn">Generate Dialogue</button>
+        </div>
+        <div class="generator-output" id="dialogueOutput"></div>
+      </section>
+
+      <!-- ============ SETTINGS VIEW ============ -->
+      <section class="view" id="view-settings" data-view="settings">
+        <div class="view-head">
+          <div><h1>Settings</h1><p class="subtitle">Tune ScriptForge to how you write.</p></div>
+        </div>
+
+        <div class="settings-list">
+          <div class="settings-row">
+            <div><strong>Theme</strong><p>Choose light or dark writing environment.</p></div>
+            <select id="settingTheme" class="input select"><option value="light">Light</option><option value="dark">Dark</option></select>
+          </div>
+          <div class="settings-row">
+            <div><strong>Font size</strong><p>Editor text size.</p></div>
+            <select id="settingFontSize" class="input select"><option value="14">Small</option><option value="16" selected>Medium</option><option value="18">Large</option><option value="20">Extra Large</option></select>
+          </div>
+          <div class="settings-row">
+            <div><strong>Editor width</strong><p>Comfortable width of the script page.</p></div>
+            <select id="settingEditorWidth" class="input select"><option value="narrow">Narrow</option><option value="standard" selected>Standard</option><option value="wide">Wide</option></select>
+          </div>
+          <div class="settings-row">
+            <div><strong>Autosave</strong><p>Save changes automatically as you type.</p></div>
+            <label class="switch"><input type="checkbox" id="settingAutosave" checked><span class="slider"></span></label>
+          </div>
+          <div class="settings-row">
+            <div><strong>Default script type</strong><p>Pre-selected when creating a new script.</p></div>
+            <select id="settingDefaultType" class="input select">
+              <option>Movie</option><option>Short Film</option><option>Web Series</option><option>YouTube Video</option>
+              <option>Advertisement</option><option>TV Episode</option><option>Stage Play</option>
+            </select>
+          </div>
+          <div class="settings-row">
+            <div><strong>Default genre</strong><p>Pre-selected when creating a new script.</p></div>
+            <select id="settingDefaultGenre" class="input select"></select>
+          </div>
+          <div class="settings-row settings-danger">
+            <div><strong>Reset application data</strong><p>Deletes every script, character, and note. This cannot be undone.</p></div>
+            <button class="btn btn-danger" id="resetDataBtn">Reset All Data</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ===================== MODALS ===================== -->
+
+<div class="modal-overlay" id="newScriptModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="newScriptModalTitle">
+    <div class="modal-head">
+      <h2 id="newScriptModalTitle">Create New Script</h2>
+      <button class="modal-close" data-close-modal="newScriptModal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <form id="newScriptForm">
+        <label class="field">
+          <span>Script Title <span class="req">*</span></span>
+          <input type="text" id="nsTitle" class="input" required placeholder="e.g. The Last Message">
+        </label>
+        <label class="field">
+          <span>Author Name</span>
+          <input type="text" id="nsAuthor" class="input" placeholder="e.g. Jordan Rivera">
+        </label>
+        <div class="field-row">
+          <label class="field">
+            <span>Genre</span>
+            <select id="nsGenre" class="input select"></select>
+          </label>
+          <label class="field">
+            <span>Language</span>
+            <input type="text" id="nsLanguage" class="input" value="English">
+          </label>
+        </div>
+        <div class="field-row">
+          <label class="field">
+            <span>Script Type</span>
+            <select id="nsType" class="input select">
+              <option>Movie</option><option>Short Film</option><option>Web Series</option><option>YouTube Video</option>
+              <option>Advertisement</option><option>TV Episode</option><option>Stage Play</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Target Duration</span>
+            <input type="text" id="nsDuration" class="input" placeholder="e.g. 90 min">
+          </label>
+        </div>
+        <label class="field">
+          <span>Description</span>
+          <textarea id="nsDescription" class="input" rows="3" placeholder="A one or two line logline…"></textarea>
+        </label>
+        <label class="field">
+          <span>Status</span>
+          <select id="nsStatus" class="input select">
+            <option>Draft</option><option>In Progress</option><option>Completed</option><option>Archived</option>
+          </select>
+        </label>
+        <p class="field-error" id="nsError" hidden>Please give your script a title.</p>
+      </form>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close-modal="newScriptModal">Cancel</button>
+      <button class="btn btn-primary" id="nsCreateBtn">Create Script</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="characterModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="characterModalTitle">
+    <div class="modal-head">
+      <h2 id="characterModalTitle">Add Character</h2>
+      <button class="modal-close" data-close-modal="characterModal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <form id="characterForm">
+        <input type="hidden" id="cId">
+        <div class="field-row">
+          <label class="field"><span>Character Name <span class="req">*</span></span><input type="text" id="cName" class="input" required></label>
+          <label class="field"><span>Age</span><input type="text" id="cAge" class="input"></label>
+        </div>
+        <div class="field-row">
+          <label class="field"><span>Gender</span><input type="text" id="cGender" class="input"></label>
+          <label class="field">
+            <span>Role</span>
+            <select id="cRole" class="input select">
+              <option>Protagonist</option><option>Antagonist</option><option>Supporting</option><option>Minor</option>
+            </select>
+          </label>
+        </div>
+        <label class="field"><span>Personality</span><textarea id="cPersonality" class="input" rows="2"></textarea></label>
+        <label class="field"><span>Background</span><textarea id="cBackground" class="input" rows="2"></textarea></label>
+        <div class="field-row">
+          <label class="field"><span>Goal</span><input type="text" id="cGoal" class="input"></label>
+          <label class="field"><span>Motivation</span><input type="text" id="cMotivation" class="input"></label>
+        </div>
+        <label class="field"><span>Conflict</span><input type="text" id="cConflict" class="input"></label>
+        <label class="field"><span>Character Description</span><textarea id="cDescription" class="input" rows="3"></textarea></label>
+        <p class="field-error" id="cError" hidden>Please give your character a name.</p>
+      </form>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close-modal="characterModal">Cancel</button>
+      <button class="btn btn-primary" id="cSaveBtn">Save Character</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="noteModal" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="noteModalTitle">
+    <div class="modal-head">
+      <h2 id="noteModalTitle">Add Note</h2>
+      <button class="modal-close" data-close-modal="noteModal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <form id="noteForm">
+        <input type="hidden" id="nId">
+        <div class="field-row">
+          <label class="field"><span>Title</span><input type="text" id="nTitle" class="input" placeholder="Note title"></label>
+          <label class="field">
+            <span>Category</span>
+            <select id="nCategory" class="input select">
+              <option>Story Ideas</option><option>Plot Points</option><option>Dialogue Ideas</option>
+              <option>Research</option><option>Locations</option><option>Props</option><option>Important Notes</option>
+            </select>
+          </label>
+        </div>
+        <label class="field"><span>Content</span><textarea id="nContent" class="input" rows="5"></textarea></label>
+      </form>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close-modal="noteModal">Cancel</button>
+      <button class="btn btn-primary" id="nSaveBtn">Save Note</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="exportModal" hidden>
+  <div class="modal modal-small" role="dialog" aria-modal="true" aria-labelledby="exportModalTitle">
+    <div class="modal-head">
+      <h2 id="exportModalTitle">Export Script</h2>
+      <button class="modal-close" data-close-modal="exportModal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="export-options">
+        <button class="export-opt" id="exportTxtBtn"><span class="export-icon">📄</span>Export as TXT</button>
+        <button class="export-opt" id="exportHtmlBtn"><span class="export-icon">🌐</span>Export as HTML</button>
+        <button class="export-opt" id="exportPrintBtn"><span class="export-icon">🖨</span>Print Script</button>
+        <button class="export-opt" id="exportPdfBtn"><span class="export-icon">📕</span>Save as PDF</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="confirmModal" hidden>
+  <div class="modal modal-small" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+    <div class="modal-head">
+      <h2 id="confirmModalTitle">Are you sure?</h2>
+      <button class="modal-close" data-close-modal="confirmModal">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p id="confirmModalText">This action cannot be undone.</p>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" data-close-modal="confirmModal">Cancel</button>
+      <button class="btn btn-danger" id="confirmModalOk">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toasts -->
+<div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
