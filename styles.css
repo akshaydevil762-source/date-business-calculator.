@@ -886,3 +886,88 @@ footer span {
   transform: scale(0.97);
 }
 
+/* =========================================
+   CINEFLASH_X — PROFESSIONAL PDF PRINT
+========================================= */
+
+@media print {
+
+  @page {
+    size: A4;
+    margin: 15mm;
+  }
+
+  body {
+    padding: 0;
+    color: #17201e;
+    background: #ffffff !important;
+  }
+
+  .app-shell {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Hide interactive controls */
+  .install-button,
+  .share-actions,
+  .reset-button {
+    display: none !important;
+  }
+
+  /* Clean white PDF cards */
+  .card,
+  .result-tile,
+  .holiday-details,
+  .info-card {
+    color: #17201e !important;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .card {
+    border: 1px solid #b8c2bc;
+  }
+
+  .result-tile,
+  .holiday-details,
+  .info-card {
+    border: 1px solid #cbd3ce;
+  }
+
+  .intro h2,
+  .section-heading h2,
+  .info-card h3,
+  .holiday-details li {
+    color: #17201e !important;
+  }
+
+  .result-value,
+  .holiday-details h3,
+  .intro h2 span,
+  footer strong {
+    color: #548500 !important;
+    text-shadow: none !important;
+  }
+
+  .result-label,
+  .result-note,
+  .info-card p,
+  footer,
+  .notice {
+    color: #46534c !important;
+  }
+
+  input[type="date"] {
+    color: #17201e !important;
+    background: #ffffff !important;
+    border: 1px solid #b8c2bc;
+  }
+
+  footer {
+    margin-top: 15px;
+  }
+}
+
+
