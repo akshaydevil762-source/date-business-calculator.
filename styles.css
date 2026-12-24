@@ -1057,4 +1057,55 @@ footer span {
   }
 }
 
+/* =========================================
+   CINEFLASH_X — PDF REPORT HEADER
+========================================= */
+
+/* Hidden on normal app screen */
+.pdf-report-header {
+  display: none;
+}
+
+/* Visible only in PDF */
+@media print {
+  .pdf-report-header {
+    display: block !important;
+    margin-bottom: 16px;
+    padding: 14px 0;
+    border-bottom: 2px solid #a6ff00;
+    color: #17201e;
+  }
+
+  .pdf-brand {
+    margin-bottom: 8px;
+    color: #548500;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.15em;
+  }
+
+  .pdf-report-header h2 {
+    margin-bottom: 5px;
+    color: #17201e;
+    font-size: 22px;
+    font-weight: 900;
+  }
+
+  .pdf-report-header p {
+    margin-bottom: 6px;
+    color: #46534c;
+    font-size: 11px;
+  }
+
+  .pdf-report-meta {
+    margin-top: 10px;
+    font-size: 10px;
+  }
+
+  #pdfGeneratedDate {
+    color: #548500;
+    font-weight: 800;
+  }
+}
+
 
