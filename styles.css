@@ -1048,4 +1048,12 @@ footer span {
   }
 }
 
+  /* Hide buttons from the PDF */
+  .share-actions,
+  .reset-button,
+  .install-button {
+    display: none !important;
+  }
+
+
 
