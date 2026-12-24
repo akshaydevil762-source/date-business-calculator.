@@ -1,9 +1,10 @@
+
 "use strict";
 
 // ============================================
 // CFX CALENDAR CALCULATION
 // CINEFLASH_X INTERFACE
-// CALCULATION ENGINE v4
+// CALCULATION ENGINE v5
 // ============================================
 
 // DOM ELEMENTS
@@ -19,9 +20,12 @@ const dateNotice = document.getElementById("dateNotice");
 const resetButton = document.getElementById("resetButton");
 const installButton = document.getElementById("installButton");
 
+// NEW: HOLIDAY DETAILS LIST
+const holidayDetailsList =
+  document.getElementById("holidayDetailsList");
+
 // ============================================
 // KARNATAKA GENERAL HOLIDAYS
-// Format: YYYY-MM-DD
 // ============================================
 
 const HOLIDAYS = {
@@ -104,6 +108,15 @@ function formatDateKey(date) {
   return `${year}-${month}-${day}`;
 }
 
+function formatDisplayDate(date) {
+  return new Intl.DateTimeFormat("en-IN", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC"
+  }).format(date);
+}
+
 function addDays(date, amount) {
   const result = new Date(date);
   result.setUTCDate(result.getUTCDate() + amount);
@@ -121,7 +134,6 @@ function isWeekend(date) {
 
 // ============================================
 // DISPLAY HELPERS
-// Skip missing elements instead of crashing
 // ============================================
 
 function setText(element, text) {
@@ -137,6 +149,32 @@ function showResults(total, business, holidays) {
 }
 
 // ============================================
+// HOLIDAY DETAILS
+// ============================================
+
+function updateHolidayDetails(holidays) {
+  if (!holidayDetailsList) return;
+
+  holidayDetailsList.replaceChildren();
+
+  if (holidays.length === 0) {
+    const item = document.createElement("li");
+    item.textContent = "No holidays in selected date range.";
+    holidayDetailsList.appendChild(item);
+    return;
+  }
+
+  holidays.forEach(holiday => {
+    const item = document.createElement("li");
+
+    item.textContent =
+      `${formatDisplayDate(holiday.date)} — ${holiday.name}`;
+
+    holidayDetailsList.appendChild(item);
+  });
+}
+
+// ============================================
 // MAIN CALCULATION ENGINE
 // ============================================
 
@@ -148,6 +186,7 @@ function calculateDates() {
   // Require both dates.
   if (!start || !end) {
     showResults(0, 0, 0);
+    updateHolidayDetails([]);
     setText(dateNotice, "Select both start and end dates.");
     return;
   }
@@ -157,25 +196,35 @@ function calculateDates() {
   const firstDate = reversed ? end : start;
   const lastDate = reversed ? start : end;
 
-  // Calculate calendar-day difference.
+  // Calendar-day difference.
   const difference = Math.round(
     (lastDate.getTime() - firstDate.getTime()) / 86400000
   );
 
   // OFF: include start, exclude end.
-  // ON: include both dates.
+  // ON: include start and end.
   const totalDays = difference + (inclusive ? 1 : 0);
   const stopDate = inclusive ? addDays(lastDate, 1) : lastDate;
 
   let businessDays = 0;
   let holidayDays = 0;
+
+  const holidaysInRange = [];
+
   let current = new Date(firstDate);
 
-  // Count each included date.
+  // Count included dates.
   while (current < stopDate) {
     if (!isWeekend(current)) {
-      if (getHoliday(current)) {
+      const holiday = getHoliday(current);
+
+      if (holiday) {
         holidayDays++;
+
+        holidaysInRange.push({
+          date: new Date(current),
+          name: holiday
+        });
       } else {
         businessDays++;
       }
@@ -184,9 +233,13 @@ function calculateDates() {
     current = addDays(current, 1);
   }
 
+  // Update result cards.
   showResults(totalDays, businessDays, holidayDays);
 
-  // Notices
+  // Update holiday details.
+  updateHolidayDetails(holidaysInRange);
+
+  // Notices.
   const messages = [];
 
   if (reversed) {
@@ -204,7 +257,10 @@ function calculateDates() {
     );
   }
 
-  setText(dateNotice, messages.join(" ") || "Calculation completed.");
+  setText(
+    dateNotice,
+    messages.join(" ") || "Calculation completed."
+  );
 }
 
 // ============================================
@@ -217,7 +273,13 @@ function resetDates() {
   inclusiveInput.checked = false;
 
   showResults(0, 0, 0);
-  setText(dateNotice, "Choose dates to begin a new calculation.");
+
+  updateHolidayDetails([]);
+
+  setText(
+    dateNotice,
+    "Choose dates to begin a new calculation."
+  );
 }
 
 // ============================================
@@ -229,7 +291,6 @@ function resetDates() {
   element.addEventListener("change", calculateDates);
 });
 
-// Recalculate after the browser restores form values.
 window.addEventListener("pageshow", () => {
   setTimeout(calculateDates, 0);
 });
@@ -247,7 +308,10 @@ if ("serviceWorker" in navigator) {
     navigator.serviceWorker
       .register("./sw.js")
       .catch(error => {
-        console.error("Service worker registration failed:", error);
+        console.error(
+          "Service worker registration failed:",
+          error
+        );
       });
   });
 }
@@ -292,3 +356,4 @@ window.addEventListener("appinstalled", () => {
 // ============================================
 
 calculateDates();
+
