@@ -1,7 +1,7 @@
 
 /* =========================================
    CINEFLASH_X DATE INTELLIGENCE
-   CSS VERSION 3.1
+   CSS VERSION 3.2
    PROFESSIONAL CINEMATIC EDITION
 ========================================= */
 
@@ -505,6 +505,70 @@ input[type="date"]:focus {
   line-height: 1.4;
 }
 
+/* =========================================
+   HOLIDAY DETAILS PANEL
+========================================= */
+
+.holiday-details {
+  grid-column: 1 / -1;
+  width: 100%;
+
+  margin-top: 5px;
+  padding: 17px;
+
+  border: 1px solid rgba(166, 255, 0, 0.25);
+  border-radius: 13px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #17201e,
+      #0d1313
+    );
+
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.025);
+}
+
+.holiday-details h3 {
+  margin-bottom: 14px;
+
+  color: var(--accent);
+
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.15em;
+}
+
+.holiday-details ul {
+  display: grid;
+  gap: 9px;
+
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+}
+
+.holiday-details li {
+  padding: 12px;
+
+  border: 1px solid #303d39;
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+
+  color: var(--ink);
+  background: rgba(166, 255, 0, 0.035);
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.holiday-details li:last-child {
+  margin-bottom: 0;
+}
+
 /* RESET BUTTON */
 .reset-button {
   display: block;
@@ -655,6 +719,14 @@ footer span {
 
   .result-label {
     font-size: 8px;
+  }
+
+  .holiday-details {
+    padding: 13px;
+  }
+
+  .holiday-details li {
+    font-size: 11px;
   }
 }
 
