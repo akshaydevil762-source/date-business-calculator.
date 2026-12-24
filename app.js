@@ -452,6 +452,19 @@ if (shareResultsButton) {
   });
 }
 
+/* ==========================================
+   CINEFLASH_X PDF EXPORT
+========================================== */
+
+const downloadPdfButton =
+  document.getElementById("downloadPdfButton");
+
+if (downloadPdfButton) {
+  downloadPdfButton.addEventListener("click", () => {
+    window.print();
+  });
+}
+
 // ============================================
 // INITIAL STATE
 // ============================================
