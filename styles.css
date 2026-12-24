@@ -819,3 +819,44 @@ footer span {
     grid-template-columns: 1fr;
   }
 }
+
+/* PDF DOWNLOAD BUTTON — CINEFLASH_X */
+
+.pdf-results-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  grid-column: 1 / -1;
+  width: 100%;
+  min-height: 58px;
+  padding: 15px 20px;
+
+  background: var(--accent);
+  color: #101510;
+  border: 1px solid var(--accent);
+  border-radius: 12px;
+
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 850;
+
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pdf-results-button:hover {
+  background: var(--accent-soft);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(166, 255, 0, 0.15);
+}
+
+.pdf-results-button:active {
+  transform: scale(0.97);
+}
+
+.pdf-results-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
