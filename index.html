@@ -16,7 +16,6 @@
 <body>
   <main class="app-shell">
 
-    <!-- PROFESSIONAL PDF REPORT HEADER -->
     <section class="pdf-report-header">
       <p class="pdf-brand">CINEFLASH_X</p>
       <h2>DATE CALCULATION REPORT</h2>
@@ -28,7 +27,6 @@
       </div>
     </section>
 
-    <!-- HEADER -->
     <header class="topbar">
       <div class="brand-mark" aria-hidden="true">
         <span>CINEFLASH_X</span>
@@ -39,16 +37,11 @@
         <h1>CINEFLASH<span>_X</span></h1>
       </div>
 
-      <button
-        id="installButton"
-        class="install-button"
-        type="button"
-        hidden>
+      <button id="installButton" class="install-button" type="button" hidden>
         Install
       </button>
     </header>
 
-    <!-- INTRODUCTION -->
     <section class="intro">
       <p class="eyebrow">CINEFLASH_X PRESENTS</p>
       <h2>TIME<span> INTELLIGENCE</span></h2>
@@ -58,55 +51,39 @@
       </p>
     </section>
 
-    <!-- DATE CALCULATOR -->
-    <section
-      class="calculator card"
-      aria-labelledby="calculatorTitle">
+    <section class="calculator card" aria-labelledby="calculatorTitle">
 
       <div class="section-heading">
         <div>
           <p class="eyebrow">DATE INTELLIGENCE</p>
           <h2 id="calculatorTitle">Set your timeline</h2>
         </div>
-
         <span class="calendar-symbol" aria-hidden="true">✦</span>
       </div>
 
-      <!-- START DATE -->
       <div class="field">
         <label for="startDate">Start date</label>
         <input type="date" id="startDate" required>
       </div>
 
-      <!-- END DATE -->
       <div class="field">
         <label for="endDate">End date</label>
         <input type="date" id="endDate" required>
       </div>
 
-      <!-- INCLUSIVE TOGGLE -->
       <label class="toggle-row" for="inclusive">
         <span class="toggle-copy">
           <strong>Include end date</strong>
           <small>Count both the start and end dates</small>
         </span>
-
         <input type="checkbox" id="inclusive">
         <span class="switch" aria-hidden="true"></span>
       </label>
 
-      <!-- LIVE NOTICE -->
-      <p
-        id="dateNotice"
-        class="notice"
-        role="status"
-        aria-live="polite">
-      </p>
+      <p id="dateNotice" class="notice" role="status" aria-live="polite"></p>
 
-      <!-- RESULTS -->
       <div class="results" aria-live="polite">
 
-        <!-- TOTAL DAYS -->
         <article class="result-tile">
           <span class="result-icon" aria-hidden="true">📅</span>
           <p class="result-label">TOTAL DAYS</p>
@@ -114,7 +91,6 @@
           <p class="result-note">Calendar days</p>
         </article>
 
-        <!-- BUSINESS DAYS -->
         <article class="result-tile business">
           <span class="result-icon" aria-hidden="true">💼</span>
           <p class="result-label">BUSINESS DAYS</p>
@@ -122,7 +98,6 @@
           <p class="result-note">Monday to Friday</p>
         </article>
 
-        <!-- KARNATAKA GENERAL HOLIDAYS -->
         <article class="result-tile">
           <span class="result-icon" aria-hidden="true">🎉</span>
           <p class="result-label">KARNATAKA GENERAL HOLIDAYS</p>
@@ -141,9 +116,7 @@
 
           <div class="field">
             <label for="customHolidayDate">Holiday date</label>
-            <input
-              type="date"
-              id="customHolidayDate">
+            <input type="date" id="customHolidayDate">
           </div>
 
           <div class="field">
@@ -162,16 +135,15 @@
             + Add Custom Holiday
           </button>
 
+          <p id="customHolidayNotice" role="status" aria-live="polite"></p>
+
           <ul id="customHolidayList">
             <li>No custom holidays added yet.</li>
           </ul>
 
         </section>
 
-        <!-- HOLIDAY DETAILS -->
-        <section
-          class="holiday-details"
-          aria-labelledby="holidayDetailsTitle">
+        <section class="holiday-details" aria-labelledby="holidayDetailsTitle">
 
           <h3 id="holidayDetailsTitle">HOLIDAY DETAILS</h3>
 
@@ -183,46 +155,31 @@
 
       </div>
 
-      <!-- SHARE ACTIONS -->
       <div class="share-actions">
 
-        <button
-          id="copyResultsButton"
-          class="copy-results-button"
-          type="button">
+        <button id="copyResultsButton" class="copy-results-button" type="button">
           <span aria-hidden="true">📋</span>
           Copy Results
         </button>
 
-        <button
-          id="shareResultsButton"
-          class="share-results-button"
-          type="button">
+        <button id="shareResultsButton" class="share-results-button" type="button">
           <span aria-hidden="true">↗</span>
           Share Results
         </button>
 
-        <button
-          id="downloadPdfButton"
-          class="pdf-results-button"
-          type="button">
+        <button id="downloadPdfButton" class="pdf-results-button" type="button">
           <span aria-hidden="true">📄</span>
           Download PDF
         </button>
 
       </div>
 
-      <!-- RESET -->
-      <button
-        id="resetButton"
-        class="reset-button"
-        type="button">
+      <button id="resetButton" class="reset-button" type="button">
         Reset dates
       </button>
 
     </section>
 
-    <!-- INFORMATION -->
     <section class="info-card">
       <span class="info-dot" aria-hidden="true">✦</span>
 
@@ -237,7 +194,6 @@
       </div>
     </section>
 
-    <!-- FOOTER -->
     <footer>
       <strong>CINEFLASH_X</strong>
       <span>✦</span>
@@ -248,11 +204,18 @@
 
   </main>
 
-  <!-- JAVASCRIPT -->
   <script src="./app.js"></script>
 
 </body>
 </html>
+
+
+    
+
+    
+       
+        
+        
 
 
     
