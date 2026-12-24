@@ -1108,4 +1108,130 @@ footer span {
   }
 }
 
+/* =========================================
+   CINEFLASH_X — HOLLYWOOD CINEMATIC ACTIONS
+========================================= */
+
+.share-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+/* Shared button design */
+.copy-results-button,
+.share-results-button,
+.pdf-results-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-height: 58px;
+  padding: 14px;
+
+  border: 1px solid rgba(166, 255, 0, 0.45);
+  border-radius: 12px;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 850;
+  letter-spacing: 0.03em;
+
+  cursor: pointer;
+  overflow: hidden;
+
+  transition: all 0.25s ease;
+}
+
+/* Copy button */
+.copy-results-button {
+  color: #d9ff91;
+  background: linear-gradient(145deg, #202b22, #0c1210);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.06),
+    0 5px 18px rgba(0,0,0,0.3);
+}
+
+/* Share button */
+.share-results-button {
+  color: #101510;
+  background: linear-gradient(145deg, #d4ff78, #8de000);
+
+  border-color: #a6ff00;
+
+  box-shadow:
+    0 0 18px rgba(166,255,0,0.12),
+    inset 0 1px 0 rgba(255,255,255,0.35);
+}
+
+/* PDF button */
+.share-actions .pdf-results-button {
+  grid-column: 1 / -1;
+  width: 100%;
+
+  color: #dfffaa;
+  background: linear-gradient(145deg, #263326, #101713);
+
+  border: 1px solid #a6ff00;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.07),
+    0 5px 20px rgba(0,0,0,0.3);
+}
+
+/* Hover and focus */
+.copy-results-button:hover,
+.share-results-button:hover,
+.pdf-results-button:hover {
+  transform: translateY(-3px);
+  border-color: #d4ff78;
+
+  box-shadow:
+    0 0 22px rgba(166,255,0,0.2),
+    0 8px 20px rgba(0,0,0,0.3);
+}
+
+.copy-results-button:active,
+.share-results-button:active,
+.pdf-results-button:active {
+  transform: scale(0.97);
+}
+
+.copy-results-button:focus-visible,
+.share-results-button:focus-visible,
+.pdf-results-button:focus-visible {
+  outline: 2px solid #d4ff78;
+  outline-offset: 4px;
+}
+
+/* Button icons */
+.copy-results-button span,
+.share-results-button span,
+.pdf-results-button span {
+  font-size: 18px;
+}
+
+/* Small screens */
+@media (max-width: 360px) {
+  .share-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .share-actions .pdf-results-button {
+    grid-column: auto;
+  }
+}
+
+/* Keep action buttons out of printed PDF */
+@media print {
+  .share-actions {
+    display: none !important;
+  }
+}
+
+
 
