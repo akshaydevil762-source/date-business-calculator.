@@ -1048,12 +1048,13 @@ footer span {
   }
 }
 
-  /* Hide buttons from the PDF */
+  /* Hide buttons only when printing PDF */
+@media print {
   .share-actions,
   .reset-button,
   .install-button {
     display: none !important;
   }
-
+}
 
 
