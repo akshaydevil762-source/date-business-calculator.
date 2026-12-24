@@ -15,21 +15,18 @@
 
 <body>
   <main class="app-shell">
+
     <!-- PROFESSIONAL PDF REPORT HEADER -->
-<section class="pdf-report-header">
+    <section class="pdf-report-header">
+      <p class="pdf-brand">CINEFLASH_X</p>
+      <h2>DATE CALCULATION REPORT</h2>
+      <p>Calendar &amp; Business Day Intelligence</p>
 
-  <p class="pdf-brand">CINEFLASH_X</p>
-
-  <h2>DATE CALCULATION REPORT</h2>
-
-  <p>Calendar & Business Day Intelligence</p>
-
-  <div class="pdf-report-meta">
-    <span>REPORT GENERATED</span>
-    <strong id="pdfGeneratedDate">—</strong>
-  </div>
-
-</section>
+      <div class="pdf-report-meta">
+        <span>REPORT GENERATED</span>
+        <strong id="pdfGeneratedDate">—</strong>
+      </div>
+    </section>
 
     <!-- HEADER -->
     <header class="topbar">
@@ -133,6 +130,44 @@
           <p class="result-note">Weekday holidays excluded</p>
         </article>
 
+        <!-- CUSTOM HOLIDAY MANAGER -->
+        <section class="custom-holiday-manager">
+
+          <h3>MY CUSTOM HOLIDAYS</h3>
+
+          <p class="custom-holiday-description">
+            Add your company or personal holidays.
+          </p>
+
+          <div class="field">
+            <label for="customHolidayDate">Holiday date</label>
+            <input
+              type="date"
+              id="customHolidayDate">
+          </div>
+
+          <div class="field">
+            <label for="customHolidayName">Holiday name</label>
+            <input
+              type="text"
+              id="customHolidayName"
+              placeholder="Example: Company Foundation Day"
+              maxlength="60">
+          </div>
+
+          <button
+            type="button"
+            id="addCustomHolidayButton"
+            class="add-custom-holiday-button">
+            + Add Custom Holiday
+          </button>
+
+          <ul id="customHolidayList">
+            <li>No custom holidays added yet.</li>
+          </ul>
+
+        </section>
+
         <!-- HOLIDAY DETAILS -->
         <section
           class="holiday-details"
@@ -148,37 +183,34 @@
 
       </div>
 
-      
-<!-- SHARE ACTIONS -->
-<div class="share-actions">
+      <!-- SHARE ACTIONS -->
+      <div class="share-actions">
 
-  <button
-    id="copyResultsButton"
-    class="copy-results-button"
-    type="button">
-    <span aria-hidden="true">📋</span>
-    Copy Results
-  </button>
+        <button
+          id="copyResultsButton"
+          class="copy-results-button"
+          type="button">
+          <span aria-hidden="true">📋</span>
+          Copy Results
+        </button>
 
-  <button
-    id="shareResultsButton"
-    class="share-results-button"
-    type="button">
-    <span aria-hidden="true">↗</span>
-    Share Results
-  </button>
+        <button
+          id="shareResultsButton"
+          class="share-results-button"
+          type="button">
+          <span aria-hidden="true">↗</span>
+          Share Results
+        </button>
 
-  <button
-    id="downloadPdfButton"
-    class="pdf-results-button"
-    type="button">
-    <span aria-hidden="true">📄</span>
-    Download PDF
-  </button>
+        <button
+          id="downloadPdfButton"
+          class="pdf-results-button"
+          type="button">
+          <span aria-hidden="true">📄</span>
+          Download PDF
+        </button>
 
-</div>
-
-      
+      </div>
 
       <!-- RESET -->
       <button
@@ -221,3 +253,12 @@
 
 </body>
 </html>
+
+
+    
+
+    
+        
+          
+    
+        
