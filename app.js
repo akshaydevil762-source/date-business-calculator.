@@ -1,10 +1,10 @@
 
+
 "use strict";
 
 // ============================================
-// CFX CALENDAR CALCULATION
-// CINEFLASH_X INTERFACE
-// CALCULATION ENGINE v5
+// CINEFLASH_X CALENDAR INTELLIGENCE
+// COMPLETE CALCULATION ENGINE v6
 // ============================================
 
 // DOM ELEMENTS
@@ -20,16 +20,30 @@ const dateNotice = document.getElementById("dateNotice");
 const resetButton = document.getElementById("resetButton");
 const installButton = document.getElementById("installButton");
 
-// NEW: HOLIDAY DETAILS LIST
 const holidayDetailsList =
   document.getElementById("holidayDetailsList");
+
+// CUSTOM HOLIDAY ELEMENTS
+const customHolidayNameInput =
+  document.getElementById("customHolidayName");
+
+const customHolidayDateInput =
+  document.getElementById("customHolidayDate");
+
+const addCustomHolidayButton =
+  document.getElementById("addCustomHolidayButton");
+
+const customHolidayNotice =
+  document.getElementById("customHolidayNotice");
+
+const customHolidayList =
+  document.getElementById("customHolidayList");
 
 // ============================================
 // KARNATAKA GENERAL HOLIDAYS
 // ============================================
 
 const HOLIDAYS = {
-  // 2026
   "2026-01-15": "Makara Sankranti",
   "2026-01-26": "Republic Day",
   "2026-03-19": "Ugadi",
@@ -51,7 +65,6 @@ const HOLIDAYS = {
   "2026-11-27": "Kanakadasa Jayanthi",
   "2026-12-25": "Christmas",
 
-  // 2027
   "2027-01-15": "Makara Sankranti",
   "2027-01-26": "Republic Day",
   "2027-03-06": "Maha Shivaratri",
@@ -123,13 +136,65 @@ function addDays(date, amount) {
   return result;
 }
 
-function getHoliday(date) {
-  return HOLIDAYS[formatDateKey(date)] || null;
-}
-
 function isWeekend(date) {
   const weekday = date.getUTCDay();
   return weekday === 0 || weekday === 6;
+}
+
+// ============================================
+// CUSTOM HOLIDAY STORAGE
+// ============================================
+
+const CUSTOM_HOLIDAYS_KEY = "cfx_custom_holidays_v1";
+
+function loadCustomHolidays() {
+  try {
+    const saved = localStorage.getItem(CUSTOM_HOLIDAYS_KEY);
+    const parsed = saved ? JSON.parse(saved) : {};
+
+    return parsed &&
+      typeof parsed === "object" &&
+      !Array.isArray(parsed)
+      ? parsed
+      : {};
+  } catch (error) {
+    console.error("Holiday loading failed:", error);
+    return {};
+  }
+}
+
+let CUSTOM_HOLIDAYS = loadCustomHolidays();
+
+function saveCustomHolidays() {
+  try {
+    localStorage.setItem(
+      CUSTOM_HOLIDAYS_KEY,
+      JSON.stringify(CUSTOM_HOLIDAYS)
+    );
+    return true;
+  } catch (error) {
+    console.error("Holiday saving failed:", error);
+    setText(
+      customHolidayNotice,
+      "Unable to save holidays on this device."
+    );
+    return false;
+  }
+}
+
+// ============================================
+// GET HOLIDAY
+// CUSTOM HOLIDAYS + GENERAL HOLIDAYS
+// ============================================
+
+function getHoliday(date) {
+  const dateKey = formatDateKey(date);
+
+  if (CUSTOM_HOLIDAYS[dateKey]) {
+    return CUSTOM_HOLIDAYS[dateKey];
+  }
+
+  return HOLIDAYS[dateKey] || null;
 }
 
 // ============================================
@@ -175,15 +240,130 @@ function updateHolidayDetails(holidays) {
 }
 
 // ============================================
+// CUSTOM HOLIDAY MANAGER
+// ============================================
+
+function renderCustomHolidays() {
+  if (!customHolidayList) return;
+
+  customHolidayList.replaceChildren();
+
+  const dates = Object.keys(CUSTOM_HOLIDAYS).sort();
+
+  if (dates.length === 0) {
+    const item = document.createElement("li");
+    item.textContent = "No custom holidays added yet.";
+    customHolidayList.appendChild(item);
+    return;
+  }
+
+  dates.forEach(dateKey => {
+    const item = document.createElement("li");
+
+    const label = document.createElement("span");
+
+    label.textContent =
+      `${formatDisplayDate(parseDate(dateKey))} — ${CUSTOM_HOLIDAYS[dateKey]}`;
+
+    const removeButton = document.createElement("button");
+
+    removeButton.type = "button";
+    removeButton.textContent = "Remove";
+    removeButton.dataset.date = dateKey;
+
+    item.append(label, removeButton);
+    customHolidayList.appendChild(item);
+  });
+}
+
+function addCustomHoliday() {
+  if (!customHolidayNameInput || !customHolidayDateInput) return;
+
+  const name = customHolidayNameInput.value.trim();
+  const dateValue = customHolidayDateInput.value;
+
+  if (!name || !dateValue) {
+    setText(customHolidayNotice, "Enter holiday name and date.");
+    return;
+  }
+
+  if (name.length > 60) {
+    setText(customHolidayNotice, "Maximum 60 characters allowed.");
+    return;
+  }
+
+  if (!parseDate(dateValue)) {
+    setText(customHolidayNotice, "Enter a valid date.");
+    return;
+  }
+
+  if (CUSTOM_HOLIDAYS[dateValue] || HOLIDAYS[dateValue]) {
+    setText(customHolidayNotice, "A holiday already exists on this date.");
+    return;
+  }
+
+  CUSTOM_HOLIDAYS[dateValue] = name;
+
+  if (!saveCustomHolidays()) {
+    delete CUSTOM_HOLIDAYS[dateValue];
+    return;
+  }
+
+  renderCustomHolidays();
+  calculateDates();
+
+  customHolidayNameInput.value = "";
+  customHolidayDateInput.value = "";
+
+  setText(customHolidayNotice, "Custom holiday added successfully.");
+}
+
+function removeCustomHoliday(dateValue) {
+  if (!CUSTOM_HOLIDAYS[dateValue]) return;
+
+  const previousName = CUSTOM_HOLIDAYS[dateValue];
+
+  delete CUSTOM_HOLIDAYS[dateValue];
+
+  if (!saveCustomHolidays()) {
+    CUSTOM_HOLIDAYS[dateValue] = previousName;
+    return;
+  }
+
+  renderCustomHolidays();
+  calculateDates();
+
+  setText(customHolidayNotice, "Custom holiday removed.");
+}
+
+// CUSTOM HOLIDAY BUTTON
+if (addCustomHolidayButton) {
+  addCustomHolidayButton.addEventListener(
+    "click",
+    addCustomHoliday
+  );
+}
+
+// REMOVE HOLIDAY BUTTON
+if (customHolidayList) {
+  customHolidayList.addEventListener("click", event => {
+    const button = event.target.closest("button[data-date]");
+
+    if (button) {
+      removeCustomHoliday(button.dataset.date);
+    }
+  });
+}
+
+// ============================================
 // MAIN CALCULATION ENGINE
 // ============================================
 
 function calculateDates() {
-  const start = parseDate(startInput.value);
-  const end = parseDate(endInput.value);
-  const inclusive = inclusiveInput.checked;
+  const start = parseDate(startInput?.value);
+  const end = parseDate(endInput?.value);
+  const inclusive = Boolean(inclusiveInput?.checked);
 
-  // Require both dates.
   if (!start || !end) {
     showResults(0, 0, 0);
     updateHolidayDetails([]);
@@ -191,20 +371,20 @@ function calculateDates() {
     return;
   }
 
-  // Normalize reversed ranges.
   const reversed = start > end;
+
   const firstDate = reversed ? end : start;
   const lastDate = reversed ? start : end;
 
-  // Calendar-day difference.
   const difference = Math.round(
     (lastDate.getTime() - firstDate.getTime()) / 86400000
   );
 
-  // OFF: include start, exclude end.
-  // ON: include start and end.
   const totalDays = difference + (inclusive ? 1 : 0);
-  const stopDate = inclusive ? addDays(lastDate, 1) : lastDate;
+
+  const stopDate = inclusive
+    ? addDays(lastDate, 1)
+    : lastDate;
 
   let businessDays = 0;
   let holidayDays = 0;
@@ -213,7 +393,6 @@ function calculateDates() {
 
   let current = new Date(firstDate);
 
-  // Count included dates.
   while (current < stopDate) {
     if (!isWeekend(current)) {
       const holiday = getHoliday(current);
@@ -233,18 +412,14 @@ function calculateDates() {
     current = addDays(current, 1);
   }
 
-  // Update result cards.
   showResults(totalDays, businessDays, holidayDays);
-
-  // Update holiday details.
   updateHolidayDetails(holidaysInRange);
 
-  // Notices.
   const messages = [];
 
   if (reversed) {
     messages.push(
-      "Dates were entered in reverse order. The range was normalized."
+      "Dates entered in reverse order. Range normalized."
     );
   }
 
@@ -253,7 +428,7 @@ function calculateDates() {
     lastDate.getUTCFullYear() > 2027
   ) {
     messages.push(
-      "Holiday database currently covers configured dates in 2026–2027. Other dates use weekday-only calculations."
+      "Official holiday data is configured for 2026–2027 only."
     );
   }
 
@@ -268,12 +443,11 @@ function calculateDates() {
 // ============================================
 
 function resetDates() {
-  startInput.value = "";
-  endInput.value = "";
-  inclusiveInput.checked = false;
+  if (startInput) startInput.value = "";
+  if (endInput) endInput.value = "";
+  if (inclusiveInput) inclusiveInput.checked = false;
 
   showResults(0, 0, 0);
-
   updateHolidayDetails([]);
 
   setText(
@@ -282,21 +456,125 @@ function resetDates() {
   );
 }
 
+if (resetButton) {
+  resetButton.addEventListener("click", resetDates);
+}
+
 // ============================================
 // LIVE CALCULATION
 // ============================================
 
-[startInput, endInput, inclusiveInput].forEach(element => {
-  element.addEventListener("input", calculateDates);
-  element.addEventListener("change", calculateDates);
-});
+[startInput, endInput, inclusiveInput]
+  .filter(Boolean)
+  .forEach(element => {
+    element.addEventListener("input", calculateDates);
+    element.addEventListener("change", calculateDates);
+  });
 
-window.addEventListener("pageshow", () => {
-  setTimeout(calculateDates, 0);
-});
+window.addEventListener("pageshow", calculateDates);
 
-if (resetButton) {
-  resetButton.addEventListener("click", resetDates);
+// ============================================
+// COPY AND SHARE RESULTS
+// ============================================
+
+const copyResultsButton =
+  document.getElementById("copyResultsButton");
+
+const shareResultsButton =
+  document.getElementById("shareResultsButton");
+
+function getShareResultsText() {
+  function formatDate(value) {
+    if (!value) return "Not selected";
+
+    const date = parseDate(value);
+
+    return date ? formatDisplayDate(date) : "Invalid date";
+  }
+
+  const holidayDetails = holidayDetailsList
+    ? Array.from(holidayDetailsList.querySelectorAll("li"))
+        .map(item => item.textContent.trim())
+        .join("\n")
+    : "No holiday details available.";
+
+  return `
+CINEFLASH_X — DATE INTELLIGENCE
+
+START DATE: ${formatDate(startInput.value)}
+END DATE: ${formatDate(endInput.value)}
+
+INCLUDE END DATE: ${inclusiveInput.checked ? "YES" : "NO"}
+
+TOTAL DAYS: ${totalDaysEl.textContent}
+BUSINESS DAYS: ${businessDaysEl.textContent}
+KARNATAKA HOLIDAYS: ${holidayDaysEl.textContent}
+
+HOLIDAY DETAILS:
+${holidayDetails}
+
+Calculated using CFX Calendar Calculation.
+`.trim();
+}
+
+if (copyResultsButton) {
+  copyResultsButton.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(getShareResultsText());
+      alert("Results copied successfully!");
+    } catch (error) {
+      alert("Unable to copy results.");
+    }
+  });
+}
+
+if (shareResultsButton) {
+  shareResultsButton.addEventListener("click", async () => {
+    const text = getShareResultsText();
+
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: "CINEFLASH_X Date Calculation",
+          text
+        });
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          alert("Unable to share results.");
+        }
+      }
+    } else {
+      try {
+        await navigator.clipboard.writeText(text);
+        alert("Results copied instead.");
+      } catch (error) {
+        alert("Unable to share results.");
+      }
+    }
+  });
+}
+
+// ============================================
+// PDF EXPORT
+// ============================================
+
+const downloadPdfButton =
+  document.getElementById("downloadPdfButton");
+
+const pdfGeneratedDate =
+  document.getElementById("pdfGeneratedDate");
+
+if (downloadPdfButton) {
+  downloadPdfButton.addEventListener("click", () => {
+    setText(
+      pdfGeneratedDate,
+      new Intl.DateTimeFormat("en-IN", {
+        dateStyle: "full"
+      }).format(new Date())
+    );
+
+    window.print();
+  });
 }
 
 // ============================================
@@ -308,10 +586,7 @@ if ("serviceWorker" in navigator) {
     navigator.serviceWorker
       .register("./sw.js")
       .catch(error => {
-        console.error(
-          "Service worker registration failed:",
-          error
-        );
+        console.error("Service worker error:", error);
       });
   });
 }
@@ -336,6 +611,7 @@ if (installButton) {
     if (!deferredInstallPrompt) return;
 
     deferredInstallPrompt.prompt();
+
     await deferredInstallPrompt.userChoice;
 
     deferredInstallPrompt = null;
@@ -350,124 +626,21 @@ window.addEventListener("appinstalled", () => {
 
   deferredInstallPrompt = null;
 });
-// =========================================
-// CINEFLASH_X SHARE RESULTS
-// =========================================
-
-const copyResultsButton =
-  document.getElementById("copyResultsButton");
-
-const shareResultsButton =
-  document.getElementById("shareResultsButton");
-
-function getShareResultsText() {
-  const startDate = document.getElementById("startDate").value;
-  const endDate = document.getElementById("endDate").value;
-
-  const totalDays = document.getElementById("totalDays").textContent;
-  const businessDays = document.getElementById("businessDays").textContent;
-  const holidayDays = document.getElementById("holidayDays").textContent;
-
-  const inclusive =
-    document.getElementById("inclusive").checked;
-
-  const holidayList =
-    document.getElementById("holidayDetailsList");
-
-  const holidayDetails = holidayList
-    ? Array.from(holidayList.querySelectorAll("li"))
-        .map(item => item.textContent.trim())
-        .join("\n")
-    : "No holiday details available.";
-
-  function formatDate(value) {
-    if (!value) return "Not selected";
-
-    const date = new Date(value + "T00:00:00");
-
-    return new Intl.DateTimeFormat("en-IN", {
-      day: "numeric",
-      month: "long",
-      year: "numeric"
-    }).format(date);
-  }
-
-  return `
-CINEFLASH_X — DATE INTELLIGENCE
-
-START DATE: ${formatDate(startDate)}
-END DATE: ${formatDate(endDate)}
-
-INCLUDE END DATE: ${inclusive ? "YES" : "NO"}
-
-TOTAL DAYS: ${totalDays}
-BUSINESS DAYS: ${businessDays}
-KARNATAKA HOLIDAYS: ${holidayDays}
-
-HOLIDAY DETAILS:
-${holidayDetails}
-
-Calculated using CFX Calendar Calculation.
-`.trim();
-}
-
-// COPY RESULTS
-if (copyResultsButton) {
-  copyResultsButton.addEventListener("click", async () => {
-    const text = getShareResultsText();
-
-    try {
-      await navigator.clipboard.writeText(text);
-      alert("Results copied successfully!");
-    } catch (error) {
-      alert("Unable to copy results. Please try again.");
-    }
-  });
-}
-
-// SHARE RESULTS
-if (shareResultsButton) {
-  shareResultsButton.addEventListener("click", async () => {
-    const text = getShareResultsText();
-
-    if (navigator.share) {
-      try {
-        await navigator.share({
-          title: "CINEFLASH_X Date Calculation",
-          text: text
-        });
-      } catch (error) {
-        if (error.name !== "AbortError") {
-          alert("Unable to share results.");
-        }
-      }
-    } else {
-      try {
-        await navigator.clipboard.writeText(text);
-        alert("Sharing unavailable. Results copied instead.");
-      } catch (error) {
-        alert("Unable to share or copy results.");
-      }
-    }
-  });
-}
-
-/* ==========================================
-   CINEFLASH_X PDF EXPORT
-========================================== */
-
-const downloadPdfButton =
-  document.getElementById("downloadPdfButton");
-
-if (downloadPdfButton) {
-  downloadPdfButton.addEventListener("click", () => {
-    window.print();
-  });
-}
 
 // ============================================
-// INITIAL STATE
+// INITIALIZE APPLICATION
 // ============================================
 
+renderCustomHolidays();
 calculateDates();
 
+
+  
+  
+
+
+
+    
+    
+
+  
