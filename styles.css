@@ -970,4 +970,82 @@ footer span {
   }
 }
 
+/* CFX PDF — COMPACT SINGLE-PAGE LAYOUT */
+
+@media print {
+
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  body {
+    padding: 0 !important;
+  }
+
+  .app-shell {
+    max-width: 100% !important;
+  }
+
+  .topbar {
+    padding-bottom: 8px;
+  }
+
+  .intro {
+    padding: 12px 5px;
+  }
+
+  .intro-copy {
+    margin-top: 5px;
+  }
+
+  .card {
+    padding: 14px !important;
+  }
+
+  .section-heading {
+    margin-bottom: 10px;
+  }
+
+  .field {
+    margin-bottom: 8px;
+  }
+
+  .toggle-row {
+    margin: 5px 0 8px;
+    padding: 9px;
+  }
+
+  .results {
+    gap: 7px;
+    margin-top: 5px;
+  }
+
+  .result-tile {
+    padding: 9px;
+  }
+
+  .result-icon {
+    margin-bottom: 4px;
+  }
+
+  .holiday-details {
+    margin-top: 0;
+    padding: 10px;
+  }
+
+  .holiday-details h3 {
+    margin-bottom: 7px;
+  }
+
+  .holiday-details li {
+    padding: 7px;
+  }
+
+  .info-card,
+  footer {
+    display: none !important;
+  }
+}
+
 
