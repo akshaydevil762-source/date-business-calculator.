@@ -1233,5 +1233,141 @@ footer span {
   }
 }
 
+/* =====================================
+   CINEFLASH_X CUSTOM HOLIDAY MANAGER
+===================================== */
+
+.custom-holiday-manager {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 24px;
+  padding: 22px;
+  border: 1px solid rgba(163, 255, 0, 0.35);
+  border-radius: 18px;
+  background: rgba(163, 255, 0, 0.035);
+}
+
+.custom-holiday-manager h3 {
+  margin: 0 0 10px;
+  color: #a3ff00;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.custom-holiday-description {
+  width: 100%;
+  max-width: none;
+  margin: 0 0 22px;
+  color: #aeb9b3;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.custom-holiday-manager .field {
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+.custom-holiday-manager .field label {
+  display: block;
+  margin-bottom: 9px;
+  color: #d5ded8;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.custom-holiday-manager .field input {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  box-sizing: border-box;
+  padding: 12px 14px;
+  border: 1px solid #394640;
+  border-radius: 12px;
+  background: #090f0d;
+  color: #ffffff;
+  font-size: 16px;
+}
+
+.custom-holiday-manager .field input:focus {
+  outline: none;
+  border-color: #a3ff00;
+  box-shadow: 0 0 0 3px rgba(163, 255, 0, 0.12);
+}
+
+.add-custom-holiday-button {
+  width: 100%;
+  min-height: 52px;
+  padding: 13px 18px;
+  border: none;
+  border-radius: 12px;
+  background: #a3ff00;
+  color: #071006;
+  font-size: 16px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.add-custom-holiday-button:active {
+  transform: scale(0.98);
+}
+
+#customHolidayNotice {
+  min-height: 20px;
+  margin: 12px 0;
+  color: #a3ff00;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+#customHolidayList {
+  width: 100%;
+  margin: 16px 0 0;
+  padding-left: 20px;
+  color: #e1e9e3;
+}
+
+#customHolidayList li {
+  margin-bottom: 14px;
+  padding: 12px;
+  border: 1px solid #344139;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+#customHolidayList button {
+  display: inline-block;
+  margin: 8px 0 0 6px;
+  padding: 8px 14px;
+  border: 1px solid #a3ff00;
+  border-radius: 8px;
+  background: transparent;
+  color: #a3ff00;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#customHolidayList button:active {
+  background: rgba(163, 255, 0, 0.12);
+}
+
+@media (max-width: 480px) {
+  .custom-holiday-manager {
+    padding: 17px;
+  }
+
+  .custom-holiday-manager h3 {
+    font-size: 18px;
+  }
+
+  .custom-holiday-description {
+    font-size: 14px;
+  }
+}
+
 
 
