@@ -350,6 +350,107 @@ window.addEventListener("appinstalled", () => {
 
   deferredInstallPrompt = null;
 });
+// =========================================
+// CINEFLASH_X SHARE RESULTS
+// =========================================
+
+const copyResultsButton =
+  document.getElementById("copyResultsButton");
+
+const shareResultsButton =
+  document.getElementById("shareResultsButton");
+
+function getShareResultsText() {
+  const startDate = document.getElementById("startDate").value;
+  const endDate = document.getElementById("endDate").value;
+
+  const totalDays = document.getElementById("totalDays").textContent;
+  const businessDays = document.getElementById("businessDays").textContent;
+  const holidayDays = document.getElementById("holidayDays").textContent;
+
+  const inclusive =
+    document.getElementById("inclusive").checked;
+
+  const holidayList =
+    document.getElementById("holidayDetailsList");
+
+  const holidayDetails = holidayList
+    ? Array.from(holidayList.querySelectorAll("li"))
+        .map(item => item.textContent.trim())
+        .join("\n")
+    : "No holiday details available.";
+
+  function formatDate(value) {
+    if (!value) return "Not selected";
+
+    const date = new Date(value + "T00:00:00");
+
+    return new Intl.DateTimeFormat("en-IN", {
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    }).format(date);
+  }
+
+  return `
+CINEFLASH_X — DATE INTELLIGENCE
+
+START DATE: ${formatDate(startDate)}
+END DATE: ${formatDate(endDate)}
+
+INCLUDE END DATE: ${inclusive ? "YES" : "NO"}
+
+TOTAL DAYS: ${totalDays}
+BUSINESS DAYS: ${businessDays}
+KARNATAKA HOLIDAYS: ${holidayDays}
+
+HOLIDAY DETAILS:
+${holidayDetails}
+
+Calculated using CFX Calendar Calculation.
+`.trim();
+}
+
+// COPY RESULTS
+if (copyResultsButton) {
+  copyResultsButton.addEventListener("click", async () => {
+    const text = getShareResultsText();
+
+    try {
+      await navigator.clipboard.writeText(text);
+      alert("Results copied successfully!");
+    } catch (error) {
+      alert("Unable to copy results. Please try again.");
+    }
+  });
+}
+
+// SHARE RESULTS
+if (shareResultsButton) {
+  shareResultsButton.addEventListener("click", async () => {
+    const text = getShareResultsText();
+
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: "CINEFLASH_X Date Calculation",
+          text: text
+        });
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          alert("Unable to share results.");
+        }
+      }
+    } else {
+      try {
+        await navigator.clipboard.writeText(text);
+        alert("Sharing unavailable. Results copied instead.");
+      } catch (error) {
+        alert("Unable to share or copy results.");
+      }
+    }
+  });
+}
 
 // ============================================
 // INITIAL STATE
