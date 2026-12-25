@@ -1465,3 +1465,16 @@ footer span {
   line-height: 1.2 !important;
   font-weight: 700 !important;
 }
+/* CINEFLASH_X — FINAL GRID LAYOUT FIX */
+
+.custom-holiday-manager {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+}
+
+.holiday-details {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+}
