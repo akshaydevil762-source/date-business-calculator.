@@ -208,7 +208,7 @@ function saveCustomHolidays() {
     console.error("Holiday saving failed:", error);
     setText(
       customHolidayNotice,
-      "Unable to save holidays on this device."
+      "Storage error: " + error.name + " — " + error.message
     );
     return false;
   }
