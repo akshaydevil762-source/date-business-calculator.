@@ -182,6 +182,95 @@ function saveCustomHolidays() {
   }
 }
 
+// =====================================
+// CUSTOM HOLIDAY BACKUP
+// =====================================
+
+function exportCustomHolidays() {
+  const backup = {
+    app: "CINEFLASH_X Date Intelligence",
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    holidays: CUSTOM_HOLIDAYS
+  };
+
+  const blob = new Blob(
+    [JSON.stringify(backup, null, 2)],
+    { type: "application/json" }
+  );
+
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+
+  link.href = url;
+  link.download = "cineflash_custom_holidays_backup.json";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  URL.revokeObjectURL(url);
+}
+
+async function importCustomHolidays(file) {
+  try {
+    const text = await file.text();
+    const backup = JSON.parse(text);
+
+    if (
+      !backup ||
+      !backup.holidays ||
+      typeof backup.holidays !== "object" ||
+      Array.isArray(backup.holidays)
+    ) {
+      throw new Error("Invalid backup file.");
+    }
+
+    const imported = {};
+
+    for (const [date, name] of Object.entries(backup.holidays)) {
+      if (
+        !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+        typeof name !== "string" ||
+        !name.trim()
+      ) {
+        continue;
+      }
+
+      const parsedDate = new Date(date + "T00:00:00.000Z");
+
+      if (
+        Number.isNaN(parsedDate.getTime()) ||
+        parsedDate.toISOString().slice(0, 10) !== date
+      ) {
+        continue;
+      }
+
+      imported[date] = name.trim().slice(0, 60);
+    }
+
+    const previous = { ...CUSTOM_HOLIDAYS };
+
+    CUSTOM_HOLIDAYS = {
+      ...CUSTOM_HOLIDAYS,
+      ...imported
+    };
+
+    if (!saveCustomHolidays()) {
+      CUSTOM_HOLIDAYS = previous;
+      return;
+    }
+
+    renderCustomHolidays();
+    calculateDates();
+
+    alert("Custom holidays imported successfully!");
+
+  } catch (error) {
+    console.error("Import failed:", error);
+    alert("Invalid backup file. Please select a valid JSON backup.");
+  }
+}
+
 // ============================================
 // GET HOLIDAY
 // CUSTOM HOLIDAYS + GENERAL HOLIDAYS
