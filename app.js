@@ -38,7 +38,15 @@ const customHolidayNotice =
 
 const customHolidayList =
   document.getElementById("customHolidayList");
+// BACKUP BUTTON ELEMENTS
+const exportCustomHolidaysButton =
+  document.getElementById("exportCustomHolidaysButton");
 
+const importCustomHolidaysButton =
+  document.getElementById("importCustomHolidaysButton");
+
+const importCustomHolidaysInput =
+  document.getElementById("importCustomHolidaysInput");
 // ============================================
 // KARNATAKA GENERAL HOLIDAYS
 // ============================================
@@ -270,7 +278,33 @@ async function importCustomHolidays(file) {
     alert("Invalid backup file. Please select a valid JSON backup.");
   }
 }
+// ============================================
+// BACKUP BUTTON EVENT LISTENERS
+// ============================================
 
+// EXPORT BACKUP
+if (exportCustomHolidaysButton) {
+  exportCustomHolidaysButton.addEventListener("click", () => {
+    exportCustomHolidays();
+  });
+}
+
+// OPEN FILE PICKER
+if (importCustomHolidaysButton && importCustomHolidaysInput) {
+  importCustomHolidaysButton.addEventListener("click", () => {
+    importCustomHolidaysInput.click();
+  });
+
+  // IMPORT SELECTED FILE
+  importCustomHolidaysInput.addEventListener("change", async () => {
+    const file = importCustomHolidaysInput.files[0];
+
+    if (file) {
+      await importCustomHolidays(file);
+      importCustomHolidaysInput.value = "";
+    }
+  });
+}
 // ============================================
 // GET HOLIDAY
 // CUSTOM HOLIDAYS + GENERAL HOLIDAYS
