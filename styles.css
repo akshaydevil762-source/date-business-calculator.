@@ -1,7 +1,7 @@
 
 /* =========================================
    CINEFLASH_X DATE INTELLIGENCE
-   CSS VERSION 3.2
+   CLEAN CSS VERSION 4.0
    PROFESSIONAL CINEMATIC EDITION
 ========================================= */
 
@@ -30,7 +30,11 @@
   --danger: #ff6262;
 }
 
-/* BODY */
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
+}
+
 body {
   min-height: 100vh;
   padding: 24px 16px 40px;
@@ -65,6 +69,15 @@ body {
     );
 }
 
+button,
+input {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
 /* MAIN APP */
 .app-shell {
   width: 100%;
@@ -88,7 +101,6 @@ body {
 
   width: 47px;
   height: 47px;
-
   flex-shrink: 0;
 
   border-radius: 13px;
@@ -119,7 +131,7 @@ body {
 }
 
 .eyebrow {
-  margin: 0 0 5px;
+  margin-bottom: 5px;
 
   color: var(--accent-soft);
 
@@ -129,8 +141,6 @@ body {
 }
 
 .brand-copy h1 {
-  margin: 0;
-
   color: #f1f4f2;
 
   font-size: 16px;
@@ -145,7 +155,6 @@ body {
 /* INSTALL BUTTON */
 .install-button {
   margin-left: auto;
-
   padding: 10px 14px;
 
   border: 1px solid var(--accent);
@@ -170,8 +179,6 @@ body {
 }
 
 .intro h2 {
-  margin: 0;
-
   color: #e9eeeb;
 
   font-size: clamp(27px, 10vw, 40px);
@@ -187,7 +194,7 @@ body {
 
 .intro-copy {
   max-width: 355px;
-  margin: 14px 0 0;
+  margin-top: 14px;
 
   color: #9ba6a4;
 
@@ -202,12 +209,11 @@ body {
   border: 1px solid #34403d;
   border-radius: 19px;
 
-  background:
-    linear-gradient(
-      155deg,
-      #151e20,
-      #101617 70%
-    );
+  background: linear-gradient(
+    155deg,
+    #151e20,
+    #101617 70%
+  );
 
   box-shadow:
     0 22px 55px rgba(0, 0, 0, 0.35),
@@ -224,8 +230,6 @@ body {
 }
 
 .section-heading h2 {
-  margin: 0;
-
   color: #f1f4f2;
 
   font-size: 20px;
@@ -264,7 +268,8 @@ body {
   letter-spacing: 0.04em;
 }
 
-input[type="date"] {
+input[type="date"],
+input[type="text"] {
   display: block;
   width: 100%;
   min-height: 49px;
@@ -287,7 +292,8 @@ input[type="date"] {
     box-shadow 0.2s ease;
 }
 
-input[type="date"]:focus {
+input[type="date"]:focus,
+input[type="text"]:focus {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 
@@ -335,16 +341,14 @@ input[type="date"]:focus {
 }
 
 .switch {
+  position: relative;
   flex: 0 0 auto;
 
   width: 42px;
   height: 24px;
 
   border-radius: 20px;
-
   background: #35413e;
-
-  position: relative;
 
   transition: background 0.2s ease;
 }
@@ -360,7 +364,6 @@ input[type="date"]:focus {
   height: 18px;
 
   border-radius: 50%;
-
   background: #cbd3ce;
 
   transition: transform 0.2s ease;
@@ -383,7 +386,7 @@ input[type="date"]:focus {
 /* NOTICE */
 .notice {
   min-height: 17px;
-  margin: 0 0 12px;
+  margin-bottom: 12px;
 
   color: #9ca9a2;
 
@@ -399,29 +402,25 @@ input[type="date"]:focus {
 /* RESULTS GRID */
 .results {
   display: grid;
-
   grid-template-columns: repeat(2, minmax(0, 1fr));
 
   gap: 11px;
-
   margin-top: 13px;
 }
 
-/* RESULT CARD */
+/* RESULT CARDS */
 .result-tile {
   min-width: 0;
-
   padding: 15px 12px;
 
   border: 1px solid #303d39;
   border-radius: 13px;
 
-  background:
-    linear-gradient(
-      145deg,
-      #17201e,
-      #0d1313
-    );
+  background: linear-gradient(
+    145deg,
+    #17201e,
+    #0d1313
+  );
 
   transition:
     border-color 0.2s ease,
@@ -429,30 +428,20 @@ input[type="date"]:focus {
     box-shadow 0.2s ease;
 }
 
-.result-tile:hover {
-  transform: translateY(-2px);
-
-  border-color: rgba(166, 255, 0, 0.55);
-
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
-}
-
 .result-tile.business {
   border-color: rgba(166, 255, 0, 0.35);
-  background:
-    linear-gradient(
-      145deg,
-      #1b281b,
-      #101715
-    );
+
+  background: linear-gradient(
+    145deg,
+    #1b281b,
+    #101715
+  );
 }
 
-/* THIRD CARD */
 .result-tile:nth-child(3) {
   grid-column: 1 / -1;
 }
 
-/* RESULT ICON */
 .result-icon {
   display: inline-grid;
   place-items: center;
@@ -470,7 +459,6 @@ input[type="date"]:focus {
   font-size: 17px;
 }
 
-/* RESULT LABEL */
 .result-label {
   margin-bottom: 6px;
 
@@ -481,7 +469,6 @@ input[type="date"]:focus {
   letter-spacing: 0.12em;
 }
 
-/* RESULT NUMBER */
 .result-value {
   margin: 0;
 
@@ -505,26 +492,239 @@ input[type="date"]:focus {
   line-height: 1.4;
 }
 
-/* =========================================
-   HOLIDAY DETAILS PANEL
-========================================= */
-
-.holiday-details {
-  grid-column: 1 / -1;
+/* CUSTOM HOLIDAY MANAGER */
+.custom-holiday-manager {
   width: 100%;
+  min-width: 0;
 
-  margin-top: 5px;
+  margin-top: 24px;
+  padding: 22px;
+
+  border: 1px solid rgba(163, 255, 0, 0.35);
+  border-radius: 18px;
+
+  background: rgba(163, 255, 0, 0.035);
+}
+
+.custom-holiday-manager h3 {
+  margin-bottom: 10px;
+
+  color: var(--accent);
+
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.custom-holiday-description {
+  width: 100%;
+  margin-bottom: 22px;
+
+  color: #aeb9b3;
+
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.custom-holiday-manager .field {
+  width: 100%;
+  margin-bottom: 18px;
+}
+
+.custom-holiday-manager .field label {
+  display: block;
+  margin-bottom: 9px;
+
+  color: #d5ded8;
+
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.custom-holiday-manager .field input {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-height: 52px;
+
+  padding: 12px 14px;
+
+  border: 1px solid #394640;
+  border-radius: 12px;
+
+  background: #090f0d;
+  color: #ffffff;
+
+  font-size: 16px;
+}
+
+.custom-holiday-manager .field input:focus {
+  outline: none;
+  border-color: var(--accent);
+
+  box-shadow: 0 0 0 3px rgba(163, 255, 0, 0.12);
+}
+
+/* ADD HOLIDAY BUTTON */
+.add-custom-holiday-button {
+  width: 100%;
+  min-height: 52px;
+
+  padding: 13px 18px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: var(--accent);
+  color: #071006;
+
+  font-size: 16px;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.add-custom-holiday-button:hover {
+  background: var(--accent-soft);
+}
+
+.add-custom-holiday-button:active {
+  transform: scale(0.98);
+}
+
+/* CUSTOM HOLIDAY NOTICE */
+#customHolidayNotice {
+  min-height: 20px;
+  margin: 12px 0;
+
+  color: var(--accent);
+
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* CUSTOM HOLIDAY LIST */
+#customHolidayList {
+  width: 100%;
+  margin: 16px 0 0;
+  padding-left: 20px;
+
+  color: #e1e9e3;
+}
+
+#customHolidayList li {
+  margin-bottom: 14px;
+  padding: 12px;
+
+  border: 1px solid #344139;
+  border-radius: 12px;
+
+  background: rgba(255, 255, 255, 0.025);
+
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+#customHolidayList button {
+  display: inline-block;
+
+  margin: 8px 0 0 6px;
+  padding: 8px 14px;
+
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+
+  background: transparent;
+  color: var(--accent);
+
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+#customHolidayList button:hover {
+  background: rgba(163, 255, 0, 0.12);
+}
+
+#customHolidayList button:active {
+  transform: scale(0.97);
+}
+
+/* BACKUP CONTROLS */
+.holiday-backup-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  margin-top: 20px;
+  padding: 16px;
+
+  border: 1px solid rgba(170, 255, 0, 0.35);
+  border-radius: 20px;
+
+  background: rgba(8, 16, 12, 0.85);
+}
+
+.holiday-backup-controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 64px;
+
+  padding: 12px 16px;
+
+  border: 1px solid #aaff00;
+  border-radius: 14px;
+
+  background: transparent;
+  color: #baff35;
+
+  font-size: 16px;
+  line-height: 1.2;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.holiday-backup-controls button:hover {
+  background: #aaff00;
+  color: #071007;
+
+  box-shadow: 0 0 14px rgba(170, 255, 0, 0.25);
+}
+
+.holiday-backup-controls button:active {
+  transform: scale(0.97);
+}
+
+/* HOLIDAY DETAILS */
+.holiday-details {
+  width: 100%;
+  min-width: 0;
+
+  margin-top: 12px;
   padding: 17px;
 
   border: 1px solid rgba(166, 255, 0, 0.25);
   border-radius: 13px;
 
-  background:
-    linear-gradient(
-      145deg,
-      #17201e,
-      #0d1313
-    );
+  background: linear-gradient(
+    145deg,
+    #17201e,
+    #0d1313
+  );
 
   box-shadow:
     0 10px 25px rgba(0, 0, 0, 0.18),
@@ -565,8 +765,118 @@ input[type="date"]:focus {
   line-height: 1.6;
 }
 
-.holiday-details li:last-child {
-  margin-bottom: 0;
+/* SHARE, COPY AND PDF ACTIONS */
+.share-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.copy-results-button,
+.share-results-button,
+.pdf-results-button {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  width: 100%;
+  min-height: 58px;
+
+  padding: 14px;
+
+  border: 1px solid rgba(166, 255, 0, 0.45);
+  border-radius: 12px;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 850;
+  letter-spacing: 0.03em;
+
+  cursor: pointer;
+  overflow: hidden;
+
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.copy-results-button {
+  color: #d9ff91;
+
+  background: linear-gradient(
+    145deg,
+    #202b22,
+    #0c1210
+  );
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 5px 18px rgba(0, 0, 0, 0.3);
+}
+
+.share-results-button {
+  color: #101510;
+
+  background: linear-gradient(
+    145deg,
+    #d4ff78,
+    #8de000
+  );
+
+  border-color: var(--accent);
+
+  box-shadow:
+    0 0 18px rgba(166, 255, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.pdf-results-button {
+  grid-column: 1 / -1;
+
+  color: #dfffaa;
+
+  background: linear-gradient(
+    145deg,
+    #263326,
+    #101713
+  );
+
+  border-color: var(--accent);
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 5px 20px rgba(0, 0, 0, 0.3);
+}
+
+.copy-results-button span,
+.share-results-button span,
+.pdf-results-button span {
+  font-size: 18px;
+}
+
+.copy-results-button:hover,
+.share-results-button:hover,
+.pdf-results-button:hover {
+  transform: translateY(-2px);
+
+  border-color: var(--accent-soft);
+
+  box-shadow:
+    0 0 22px rgba(166, 255, 0, 0.2),
+    0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.copy-results-button:active,
+.share-results-button:active,
+.pdf-results-button:active {
+  transform: scale(0.97);
 }
 
 /* RESET BUTTON */
@@ -599,11 +909,6 @@ input[type="date"]:focus {
   border-color: var(--accent);
   color: var(--accent);
   background: #1b281b;
-}
-
-.reset-button:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
 }
 
 /* INFORMATION CARD */
@@ -642,7 +947,6 @@ input[type="date"]:focus {
   margin-bottom: 7px;
 
   color: #e5ede7;
-
   font-size: 12px;
 }
 
@@ -651,6 +955,11 @@ input[type="date"]:focus {
 
   font-size: 11px;
   line-height: 1.7;
+}
+
+/* PDF REPORT HEADER */
+.pdf-report-header {
+  display: none;
 }
 
 /* FOOTER */
@@ -680,6 +989,17 @@ footer span {
   color: #617b39;
 }
 
+/* HOVER EFFECTS */
+@media (hover: hover) {
+  .result-tile:hover {
+    transform: translateY(-2px);
+
+    border-color: rgba(166, 255, 0, 0.55);
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  }
+}
+
 /* TABLET AND DESKTOP */
 @media (min-width: 600px) {
   .app-shell {
@@ -700,6 +1020,20 @@ footer span {
 }
 
 /* SMALL MOBILE */
+@media (max-width: 420px) {
+  .custom-holiday-manager {
+    padding: 17px;
+  }
+
+  .custom-holiday-manager h3 {
+    font-size: 18px;
+  }
+
+  .custom-holiday-description {
+    font-size: 14px;
+  }
+}
+
 @media (max-width: 360px) {
   body {
     padding: 18px 11px 30px;
@@ -728,6 +1062,20 @@ footer span {
   .holiday-details li {
     font-size: 11px;
   }
+
+  .share-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .pdf-results-button {
+    grid-column: auto;
+  }
+}
+
+/* KEYBOARD ACCESSIBILITY */
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 /* REDUCE MOTION */
@@ -740,237 +1088,10 @@ footer span {
     animation-duration: 0.01ms !important;
   }
 }
-/* =========================================
-   SHARE AND COPY RESULTS
-   CINEFLASH_X EDITION
-========================================= */
-
-.share-actions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 17px;
-}
-
-.copy-results-button,
-.share-results-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-
-  min-height: 48px;
-  padding: 12px 10px;
-
-  border: 1px solid rgba(166, 255, 0, 0.35);
-  border-radius: 10px;
-
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 850;
-
-  cursor: pointer;
-
-  transition:
-    background 0.2s ease,
-    border-color 0.2s ease,
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.copy-results-button {
-  color: var(--accent);
-  background: rgba(166, 255, 0, 0.07);
-}
-
-.share-results-button {
-  color: #101510;
-  background: var(--accent);
-  border-color: var(--accent);
-}
-
-.copy-results-button:hover,
-.share-results-button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(166, 255, 0, 0.12);
-}
-
-.copy-results-button:hover {
-  background: rgba(166, 255, 0, 0.14);
-}
-
-.share-results-button:hover {
-  background: var(--accent-soft);
-}
-
-.copy-results-button:focus-visible,
-.share-results-button:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-
-.copy-results-button:active,
-.share-results-button:active {
-  transform: scale(0.97);
-}
-
-@media (max-width: 360px) {
-  .share-actions {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* PDF DOWNLOAD BUTTON — CINEFLASH_X */
-
-.pdf-results-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  grid-column: 1 / -1;
-  width: 100%;
-  min-height: 58px;
-  padding: 15px 20px;
-
-  background: var(--accent);
-  color: #101510;
-  border: 1px solid var(--accent);
-  border-radius: 12px;
-
-  font-family: inherit;
-  font-size: 16px;
-  font-weight: 850;
-
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.pdf-results-button:hover {
-  background: var(--accent-soft);
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(166, 255, 0, 0.15);
-}
-
-.pdf-results-button:active {
-  transform: scale(0.97);
-}
-
-.pdf-results-button:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-/* CINEFLASH_X PDF BUTTON FIX */
-
-.share-actions .pdf-results-button {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 100% !important;
-  min-height: 58px !important;
-  padding: 15px 20px !important;
-
-  background: var(--accent) !important;
-  color: #101510 !important;
-  border: 1px solid var(--accent) !important;
-  border-radius: 12px !important;
-
-  font-family: inherit !important;
-  font-size: 16px !important;
-  font-weight: 850 !important;
-
-  cursor: pointer !important;
-  opacity: 1 !important;
-}
-
-.share-actions .pdf-results-button:active {
-  transform: scale(0.97);
-}
 
 /* =========================================
-   CINEFLASH_X — PROFESSIONAL PDF PRINT
+   PROFESSIONAL A4 PDF PRINT LAYOUT
 ========================================= */
-
-@media print {
-
-  @page {
-    size: A4;
-    margin: 15mm;
-  }
-
-  body {
-    padding: 0;
-    color: #17201e;
-    background: #ffffff !important;
-  }
-
-  .app-shell {
-    width: 100%;
-    max-width: 100%;
-  }
-
-  /* Hide interactive controls */
-  .install-button,
-  .share-actions,
-  .reset-button {
-    display: none !important;
-  }
-
-  /* Clean white PDF cards */
-  .card,
-  .result-tile,
-  .holiday-details,
-  .info-card {
-    color: #17201e !important;
-    background: #ffffff !important;
-    box-shadow: none !important;
-    break-inside: avoid;
-  }
-
-  .card {
-    border: 1px solid #b8c2bc;
-  }
-
-  .result-tile,
-  .holiday-details,
-  .info-card {
-    border: 1px solid #cbd3ce;
-  }
-
-  .intro h2,
-  .section-heading h2,
-  .info-card h3,
-  .holiday-details li {
-    color: #17201e !important;
-  }
-
-  .result-value,
-  .holiday-details h3,
-  .intro h2 span,
-  footer strong {
-    color: #548500 !important;
-    text-shadow: none !important;
-  }
-
-  .result-label,
-  .result-note,
-  .info-card p,
-  footer,
-  .notice {
-    color: #46534c !important;
-  }
-
-  input[type="date"] {
-    color: #17201e !important;
-    background: #ffffff !important;
-    border: 1px solid #b8c2bc;
-  }
-
-  footer {
-    margin-top: 15px;
-  }
-}
-
-/* CFX PDF — COMPACT SINGLE-PAGE LAYOUT */
 
 @media print {
 
@@ -979,14 +1100,85 @@ footer span {
     margin: 10mm;
   }
 
+  html,
   body {
+    min-height: auto !important;
     padding: 0 !important;
+
+    color: #17201e !important;
+    background: #ffffff !important;
+
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
   }
 
   .app-shell {
+    width: 100% !important;
     max-width: 100% !important;
+    margin: 0 !important;
   }
 
+  /* PDF report heading */
+  .pdf-report-header {
+    display: block !important;
+
+    margin-bottom: 14px;
+    padding: 12px 0;
+
+    border-bottom: 2px solid #a6ff00;
+
+    color: #17201e !important;
+  }
+
+  .pdf-brand {
+    margin-bottom: 8px;
+
+    color: #548500 !important;
+
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.15em;
+  }
+
+  .pdf-report-header h2 {
+    margin-bottom: 5px;
+
+    color: #17201e !important;
+
+    font-size: 22px;
+    font-weight: 900;
+  }
+
+  .pdf-report-header p {
+    margin-bottom: 6px;
+
+    color: #46534c !important;
+    font-size: 11px;
+  }
+
+  .pdf-report-meta {
+    margin-top: 10px;
+    font-size: 10px;
+  }
+
+  #pdfGeneratedDate {
+    color: #548500 !important;
+    font-weight: 800;
+  }
+
+  /* Hide interactive controls */
+  .install-button,
+  .share-actions,
+  .reset-button,
+  .add-custom-holiday-button,
+  .custom-holiday-manager .field,
+  #customHolidayNotice,
+  .holiday-backup-controls,
+  #customHolidayList button {
+    display: none !important;
+  }
+
+  /* Compact layout */
   .topbar {
     padding-bottom: 8px;
   }
@@ -1001,6 +1193,13 @@ footer span {
 
   .card {
     padding: 14px !important;
+
+    border: 1px solid #b8c2bc !important;
+
+    color: #17201e !important;
+    background: #ffffff !important;
+
+    box-shadow: none !important;
   }
 
   .section-heading {
@@ -1023,458 +1222,91 @@ footer span {
 
   .result-tile {
     padding: 9px;
+
+    border: 1px solid #cbd3ce !important;
+
+    color: #17201e !important;
+    background: #ffffff !important;
+
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .holiday-details,
+  .custom-holiday-manager,
+  .info-card {
+    margin-top: 10px;
+    padding: 10px;
+
+    border: 1px solid #cbd3ce !important;
+
+    color: #17201e !important;
+    background: #ffffff !important;
+
+    box-shadow: none !important;
+
+    break-inside: avoid;
+  }
+
+  .holiday-details h3,
+  .custom-holiday-manager h3 {
+    margin-bottom: 7px;
+    color: #548500 !important;
+  }
+
+  .holiday-details li,
+  #customHolidayList li {
+    padding: 7px;
+
+    border: 1px solid #cbd3ce !important;
+    border-left: 3px solid #548500 !important;
+
+    color: #17201e !important;
+    background: #ffffff !important;
+
+    break-inside: avoid;
   }
 
   .result-icon {
     margin-bottom: 4px;
   }
 
-  .holiday-details {
-    margin-top: 0;
-    padding: 10px;
+  .intro h2,
+  .section-heading h2,
+  .info-card h3 {
+    color: #17201e !important;
   }
 
-  .holiday-details h3 {
-    margin-bottom: 7px;
+  .intro h2 span,
+  .result-value,
+  .holiday-details h3,
+  .custom-holiday-manager h3 {
+    color: #548500 !important;
+    text-shadow: none !important;
   }
 
-  .holiday-details li {
-    padding: 7px;
+  .result-label,
+  .result-note,
+  .info-card p,
+  .notice {
+    color: #46534c !important;
+  }
+
+  input[type="date"],
+  input[type="text"] {
+    color: #17201e !important;
+    background: #ffffff !important;
+    border: 1px solid #b8c2bc !important;
   }
 
   .info-card,
   footer {
     display: none !important;
   }
-}
 
-  /* Hide buttons only when printing PDF */
-@media print {
-  .share-actions,
-  .reset-button,
-  .install-button {
-    display: none !important;
-  }
-}
-
-/* =========================================
-   CINEFLASH_X — PDF REPORT HEADER
-========================================= */
-
-/* Hidden on normal app screen */
-.pdf-report-header {
-  display: none;
-}
-
-/* Visible only in PDF */
-@media print {
-  .pdf-report-header {
-    display: block !important;
-    margin-bottom: 16px;
-    padding: 14px 0;
-    border-bottom: 2px solid #a6ff00;
-    color: #17201e;
-  }
-
-  .pdf-brand {
-    margin-bottom: 8px;
-    color: #548500;
-    font-size: 12px;
-    font-weight: 900;
-    letter-spacing: 0.15em;
-  }
-
-  .pdf-report-header h2 {
-    margin-bottom: 5px;
-    color: #17201e;
-    font-size: 22px;
-    font-weight: 900;
-  }
-
-  .pdf-report-header p {
-    margin-bottom: 6px;
-    color: #46534c;
-    font-size: 11px;
-  }
-
-  .pdf-report-meta {
-    margin-top: 10px;
-    font-size: 10px;
-  }
-
-  #pdfGeneratedDate {
-    color: #548500;
-    font-weight: 800;
-  }
-}
-
-/* =========================================
-   CINEFLASH_X — HOLLYWOOD CINEMATIC ACTIONS
-========================================= */
-
-.share-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-top: 22px;
-}
-
-/* Shared button design */
-.copy-results-button,
-.share-results-button,
-.pdf-results-button {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-
-  min-height: 58px;
-  padding: 14px;
-
-  border: 1px solid rgba(166, 255, 0, 0.45);
-  border-radius: 12px;
-
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 850;
-  letter-spacing: 0.03em;
-
-  cursor: pointer;
-  overflow: hidden;
-
-  transition: all 0.25s ease;
-}
-
-/* Copy button */
-.copy-results-button {
-  color: #d9ff91;
-  background: linear-gradient(145deg, #202b22, #0c1210);
-
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.06),
-    0 5px 18px rgba(0,0,0,0.3);
-}
-
-/* Share button */
-.share-results-button {
-  color: #101510;
-  background: linear-gradient(145deg, #d4ff78, #8de000);
-
-  border-color: #a6ff00;
-
-  box-shadow:
-    0 0 18px rgba(166,255,0,0.12),
-    inset 0 1px 0 rgba(255,255,255,0.35);
-}
-
-/* PDF button */
-.share-actions .pdf-results-button {
-  grid-column: 1 / -1;
-  width: 100%;
-
-  color: #dfffaa;
-  background: linear-gradient(145deg, #263326, #101713);
-
-  border: 1px solid #a6ff00;
-
-  box-shadow:
-    inset 0 1px 0 rgba(255,255,255,0.07),
-    0 5px 20px rgba(0,0,0,0.3);
-}
-
-/* Hover and focus */
-.copy-results-button:hover,
-.share-results-button:hover,
-.pdf-results-button:hover {
-  transform: translateY(-3px);
-  border-color: #d4ff78;
-
-  box-shadow:
-    0 0 22px rgba(166,255,0,0.2),
-    0 8px 20px rgba(0,0,0,0.3);
-}
-
-.copy-results-button:active,
-.share-results-button:active,
-.pdf-results-button:active {
-  transform: scale(0.97);
-}
-
-.copy-results-button:focus-visible,
-.share-results-button:focus-visible,
-.pdf-results-button:focus-visible {
-  outline: 2px solid #d4ff78;
-  outline-offset: 4px;
-}
-
-/* Button icons */
-.copy-results-button span,
-.share-results-button span,
-.pdf-results-button span {
-  font-size: 18px;
-}
-
-/* Small screens */
-@media (max-width: 360px) {
-  .share-actions {
-    grid-template-columns: 1fr;
-  }
-
-  .share-actions .pdf-results-button {
-    grid-column: auto;
-  }
-}
-
-/* Keep action buttons out of printed PDF */
-@media print {
-  .share-actions {
-    display: none !important;
-  }
-}
-
-/* =====================================
-   CINEFLASH_X CUSTOM HOLIDAY MANAGER
-===================================== */
-
-.custom-holiday-manager {
-  width: 100%;
-  box-sizing: border-box;
-  margin-top: 24px;
-  padding: 22px;
-  border: 1px solid rgba(163, 255, 0, 0.35);
-  border-radius: 18px;
-  background: rgba(163, 255, 0, 0.035);
-}
-
-.custom-holiday-manager h3 {
-  margin: 0 0 10px;
-  color: #a3ff00;
-  font-size: 20px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-}
-
-.custom-holiday-description {
-  width: 100%;
-  max-width: none;
-  margin: 0 0 22px;
-  color: #aeb9b3;
-  font-size: 15px;
-  line-height: 1.6;
-}
-
-.custom-holiday-manager .field {
-  width: 100%;
-  margin-bottom: 18px;
-}
-
-.custom-holiday-manager .field label {
-  display: block;
-  margin-bottom: 9px;
-  color: #d5ded8;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.custom-holiday-manager .field input {
-  display: block;
-  width: 100%;
-  min-height: 52px;
-  box-sizing: border-box;
-  padding: 12px 14px;
-  border: 1px solid #394640;
-  border-radius: 12px;
-  background: #090f0d;
-  color: #ffffff;
-  font-size: 16px;
-}
-
-.custom-holiday-manager .field input:focus {
-  outline: none;
-  border-color: #a3ff00;
-  box-shadow: 0 0 0 3px rgba(163, 255, 0, 0.12);
-}
-
-.add-custom-holiday-button {
-  width: 100%;
-  min-height: 52px;
-  padding: 13px 18px;
-  border: none;
-  border-radius: 12px;
-  background: #a3ff00;
-  color: #071006;
-  font-size: 16px;
-  font-weight: 800;
-  cursor: pointer;
-}
-
-.add-custom-holiday-button:active {
-  transform: scale(0.98);
-}
-
-#customHolidayNotice {
-  min-height: 20px;
-  margin: 12px 0;
-  color: #a3ff00;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-#customHolidayList {
-  width: 100%;
-  margin: 16px 0 0;
-  padding-left: 20px;
-  color: #e1e9e3;
-}
-
-#customHolidayList li {
-  margin-bottom: 14px;
-  padding: 12px;
-  border: 1px solid #344139;
-  border-radius: 12px;
-  background: rgba(255, 255, 255, 0.025);
-  line-height: 1.6;
-  overflow-wrap: anywhere;
-}
-
-#customHolidayList button {
-  display: inline-block;
-  margin: 8px 0 0 6px;
-  padding: 8px 14px;
-  border: 1px solid #a3ff00;
-  border-radius: 8px;
-  background: transparent;
-  color: #a3ff00;
-  font-size: 13px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-#customHolidayList button:active {
-  background: rgba(163, 255, 0, 0.12);
-}
-
-@media (max-width: 480px) {
+  .result-tile,
+  .holiday-details,
   .custom-holiday-manager {
-    padding: 17px;
+    page-break-inside: avoid;
   }
-
-  .custom-holiday-manager h3 {
-    font-size: 18px;
-  }
-
-  .custom-holiday-description {
-    font-size: 14px;
-  }
-}
-
-/* CINEFLASH_X CUSTOM HOLIDAY FULL-WIDTH FIX */
-
-.results > .custom-holiday-manager {
-  grid-column: 1 / -1;
-  width: 100%;
-  min-width: 0;
-}
-
-.custom-holiday-manager .field input[type="date"],
-.custom-holiday-manager .field input[type="text"] {
-  width: 100%;
-  max-width: 100%;
-}
-
-.custom-holiday-manager .custom-holiday-description {
-  max-width: 100%;
-}
-
-/* =================================
-   CINEFLASH_X BACKUP PANEL
-================================= */
-
-.holiday-backup-controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 22px;
-  padding: 16px;
-  background: rgba(8, 16, 12, 0.85);
-  border: 1px solid rgba(170, 255, 0, 0.35);
-  border-radius: 16px;
-}
-
-.holiday-backup-controls button {
-  flex: 1 1 140px;
-  min-height: 48px;
-  padding: 12px 16px;
-  border: 1px solid #aaff00;
-  border-radius: 10px;
-  background: transparent;
-  color: #baff35;
-  font-size: 15px;
-  font-weight: 700;
-  cursor: pointer;
-  transition: 0.2s ease;
-}
-
-.holiday-backup-controls button:active {
-  background: #aaff00;
-  color: #071007;
-  transform: scale(0.97);
-}
-
-.holiday-backup-controls button:hover {
-  background: #aaff00;
-  color: #071007;
-  box-shadow: 0 0 14px rgba(170, 255, 0, 0.25);
-}
-
-@media (max-width: 420px) {
-  .holiday-backup-controls {
-    flex-direction: column;
-  }
-
-  .holiday-backup-controls button {
-    width: 100%;
-  }
-}
-/* CINEFLASH_X — COMPACT BACKUP PANEL */
-
-.holiday-backup-controls {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 12px !important;
-  padding: 16px !important;
-  margin-top: 20px !important;
-  border: 1px solid rgba(170, 255, 0, 0.35) !important;
-  border-radius: 20px !important;
-}
-
-.holiday-backup-controls button#exportCustomHolidaysButton,
-.holiday-backup-controls button#importCustomHolidaysButton {
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 100% !important;
-  height: 64px !important;
-  min-height: 64px !important;
-  max-height: 64px !important;
-  padding: 12px 16px !important;
-  margin: 0 !important;
-  border-radius: 14px !important;
-  font-size: 16px !important;
-  line-height: 1.2 !important;
-  font-weight: 700 !important;
-}
-/* CINEFLASH_X — FINAL GRID LAYOUT FIX */
-
-.custom-holiday-manager {
-  grid-column: 1 / -1;
-  width: 100%;
-  min-width: 0;
-}
-
-.holiday-details {
-  grid-column: 1 / -1;
-  width: 100%;
-  min-width: 0;
 }
