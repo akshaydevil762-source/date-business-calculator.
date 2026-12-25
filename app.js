@@ -394,31 +394,22 @@ function calculateDates() {
   let current = new Date(firstDate);
 
   while (current < stopDate) {
-if (!isWeekend(current)) {
-  const holiday = getHoliday(current);
+  if (!isWeekend(current)) {
+    const holiday = getHoliday(current);
 
-  if (holiday) {
-    const dateKey = formatDateKey(current);
+    if (holiday) {
+      holidayDays++;
 
-    const isCustomHoliday =
-      Object.prototype.hasOwnProperty.call(
-        CUSTOM_HOLIDAYS,
-        dateKey
-      );
-
-    holidayDays++;
-
-    holidaysInRange.push({
-      date: new Date(current),
-      name: holiday
-    });
-  } else {
-    businessDays++;
+      holidaysInRange.push({
+        date: new Date(current),
+        name: holiday
+      });
+    } else {
+      businessDays++;
+    }
   }
-}
-    
 
-    current = addDays(current, 1);
+  current = addDays(current, 1);
   }
 
   showResults(totalDays, businessDays, holidayDays);
