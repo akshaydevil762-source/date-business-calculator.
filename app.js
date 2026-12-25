@@ -153,7 +153,7 @@ function isWeekend(date) {
 // CUSTOM HOLIDAY STORAGE
 // ============================================
 
-
+const CUSTOM_HOLIDAYS_KEY = "cfx_custom_holidays_v1";
 function loadCustomHolidays() {
   try {
     const saved = localStorage.getItem(CUSTOM_HOLIDAYS_KEY);
