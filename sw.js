@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "cineflash-datecalc-v6";
+const CACHE_NAME = "cineflash-datecalc-v7";
 
 const APP_FILES = [
   "./",
@@ -46,61 +46,51 @@ self.addEventListener("fetch", event => {
 
   const url = new URL(request.url);
 
-  // Only handle requests from this website.
   if (url.origin !== self.location.origin) return;
 
-  const isAppFile =
+  const isAppAsset =
     request.mode === "navigate" ||
-    /\.(html|css|js)$/.test(url.pathname);
+    /\.(html|css|js|json|png|svg|ico)$/i.test(url.pathname);
 
-  if (isAppFile) {
-    // Network first: load updated app files.
-    event.respondWith(
-      fetch(request)
-        .then(response => {
-          if (response.ok) {
-            const copy = response.clone();
+  if (!isAppAsset) return;
 
-            caches.open(CACHE_NAME)
-              .then(cache => cache.put(request, copy));
-          }
-
-          return response;
-        })
-        .catch(async () => {
-          const cached = await caches.match(request);
-
-          if (cached) return cached;
-
-          if (request.mode === "navigate") {
-            return caches.match("./index.html");
-          }
-
-          return new Response("Offline and file unavailable.", {
-            status: 503,
-            headers: { "Content-Type": "text/plain" }
-          });
-        })
-    );
-
-    return;
-  }
-
-  // Cache first for icons and other static files.
   event.respondWith(
-    caches.match(request).then(cached => {
-      if (cached) return cached;
-
-      return fetch(request).then(response => {
+    fetch(request)
+      .then(async response => {
         if (response.ok) {
-          const copy = response.clone();
-
-          caches.open(CACHE_NAME)
-            .then(cache => cache.put(request, copy));
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(request, response.clone());
         }
 
         return response;
-      });
-    })
+      })
+      .catch(async () => {
+        const cache = await caches.open(CACHE_NAME);
+        const cached = await cache.match(request);
+
+        if (cached) return cached;
+
+        if (request.mode === "navigate") {
+          const indexUrl = new URL(
+            "./index.html",
+            self.registration.scope
+          );
+
+          const fallback = await cache.match(indexUrl);
+
+          if (fallback) return fallback;
+        }
+
+        return new Response(
+          "Offline and file unavailable.",
+          {
+            status: 503,
+            headers: {
+              "Content-Type": "text/plain"
+            }
+          }
+        );
+      })
   );
 });
+
