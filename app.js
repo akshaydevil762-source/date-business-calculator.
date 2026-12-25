@@ -406,9 +406,7 @@ if (!isWeekend(current)) {
         dateKey
       );
 
-    if (!isCustomHoliday) {
-      holidayDays++;
-    }
+    holidayDays++;
 
     holidaysInRange.push({
       date: new Date(current),
