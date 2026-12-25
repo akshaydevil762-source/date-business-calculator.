@@ -153,23 +153,47 @@ function isWeekend(date) {
 // CUSTOM HOLIDAY STORAGE
 // ============================================
 
-const CUSTOM_HOLIDAYS_KEY = "cfx_custom_holidays_v1";
 
 function loadCustomHolidays() {
   try {
     const saved = localStorage.getItem(CUSTOM_HOLIDAYS_KEY);
     const parsed = saved ? JSON.parse(saved) : {};
 
-    return parsed &&
-      typeof parsed === "object" &&
-      !Array.isArray(parsed)
-      ? parsed
-      : {};
+    if (
+      !parsed ||
+      typeof parsed !== "object" ||
+      Array.isArray(parsed)
+    ) {
+      return {};
+    }
+
+    const validHolidays = {};
+
+    for (const [date, name] of Object.entries(parsed)) {
+      if (
+        !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+        typeof name !== "string" ||
+        !name.trim() ||
+        name.trim().length > 60
+      ) {
+        continue;
+      }
+
+      const validDate = parseDate(date);
+
+      if (!validDate) continue;
+
+      validHolidays[date] = name.trim();
+    }
+
+    return validHolidays;
+
   } catch (error) {
     console.error("Holiday loading failed:", error);
     return {};
   }
 }
+
 
 let CUSTOM_HOLIDAYS = loadCustomHolidays();
 
